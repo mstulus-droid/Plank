@@ -4,20 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Plank, latihan perut 160 detik</title>
-    <meta name="description" content="Latihan perut 160 detik: delapan gerakan plank dengan panduan suara Bahasa Indonesia, musik latar, dan durasi yang bisa diatur. Bisa dipasang di HP, dipakai tegak maupun mendatar.">
-    <meta name="theme-color" content="#1a1a2e">
+    <meta name="description" content="Latihan perut 160 detik: delapan gerakan plank dengan panduan suara Bahasa Indonesia, isyarat bentuk yang benar, musik latar, dan durasi yang bisa diatur. Bisa dipasang di HP.">
+    <meta name="theme-color" content="#F4F5F7" id="themeMeta">
+    <meta name="color-scheme" content="light">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Plank">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
     <meta property="og:title" content="Plank, latihan perut 160 detik">
     <meta property="og:description" content="Delapan gerakan plank dengan panduan suara Bahasa Indonesia dan musik latar.">
     <meta property="og:image" content="https://plank.rhadzor.id/icon-512.png">
     <style>
+        @font-face {
+            font-family: "Archivo";
+            src: url("archivo.woff2") format("woff2");
+            font-weight: 100 900;
+            font-stretch: 62% 125%;
+            font-display: swap;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -26,1346 +36,368 @@
         }
 
         :root {
-            --color-high: #E57373;
-            --color-low: #64B5F6;
-            --color-side-r: #81C784;
-            --color-side-l: #FFD54F;
-            --color-reverse-table: #BA68C8;
-            --color-reverse: #FFB74D;
-            --color-bear: #4DB6AC;
-            --color-boat: #F06292;
-            --color-rest: #95A5A6;
-            --bg-dark: #1a1a2e;
-            --bg-panel: #16213e;
-            --bg-card: #1f2a4d;
-            --text-light: #eaeaea;
-            --text-dim: rgba(234, 234, 234, 0.62);
-            --accent: #0f3460;
-            --grad: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --line: rgba(255, 255, 255, 0.08);
-            --safe-top: env(safe-area-inset-top, 0px);
-            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            color-scheme: light;
+            --ink: #12100E;
+            --paper: #F4F5F7;
+            --white: #FFFFFF;
+            --mute: #454B54;
+            --tint: #F4F5F7;
+            --line: 2.5px solid var(--ink);
+            --safe-b: env(safe-area-inset-bottom, 0px);
+            --safe-t: env(safe-area-inset-top, 0px);
+            --pad: 20px;
         }
 
-        html {
-            background: var(--bg-dark);
-        }
+        html, body { height: 100%; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: var(--bg-dark);
-            color: var(--text-light);
+            font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            font-weight: 600;
+            background: var(--tint);
+            color: var(--ink);
             overflow: hidden;
-            /* 100vh dihitung dari viewport terbesar (saat bar alamat tersembunyi).
-               100dvh mengikuti tinggi yang benar-benar terlihat. */
-            height: 100vh;
-            height: 100dvh;
-            width: 100%;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color .45s ease;
         }
 
-        button {
-            font-family: inherit;
-            color: inherit;
-        }
+        button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; touch-action: manipulation; }
+        button:focus-visible, label:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
+        .hidden { display: none !important; }
 
-        /* Ikon SVG inline. Ukurannya ikut ukuran huruf di sekitarnya. */
         .ic {
-            width: 1.15em;
-            height: 1.15em;
-            flex: none;
-            stroke: currentColor;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            fill: none;
-            vertical-align: -0.2em;
+            width: 1.3em; height: 1.3em; flex: none;
+            fill: none; stroke: currentColor; stroke-width: 2.2;
+            stroke-linecap: round; stroke-linejoin: round;
         }
+        .ic.solid { fill: currentColor; stroke: none; }
 
-        .ic.solid {
-            fill: currentColor;
-            stroke: none;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        /* ───────────── LAYAR LATIHAN ───────────── */
-
-        .app {
-            display: grid;
-            height: 100%;
-            width: 100%;
-            /* Lanskap (desktop dan HP mendatar): timer di kiri, ilustrasi di kanan. */
-            grid-template-columns: 42% 1fr;
-            grid-template-areas: "kiri kanan";
-        }
-
-        .left-panel {
-            grid-area: kiri;
-            background: var(--bg-panel);
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            border-right: 2px solid var(--accent);
-            gap: 18px;
-            min-height: 0;
-        }
-
-        .timer-block {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .timer-container {
-            position: relative;
-            width: 180px;
-            height: 180px;
-        }
-
-        .timer-svg {
-            transform: rotate(-90deg);
-            width: 100%;
-            height: 100%;
-        }
-
-        .timer-circle {
-            fill: none;
-            stroke: var(--accent);
-            stroke-width: 8;
-        }
-
-        .timer-progress {
-            fill: none;
-            stroke-width: 8;
-            stroke-linecap: round;
-            transition: stroke-dashoffset 1s linear;
-        }
-
-        .timer-text {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 4rem;
-            font-weight: bold;
-            font-variant-numeric: tabular-nums;
-            line-height: 1;
-        }
-
-        .phase-label {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            opacity: 0.8;
-            text-align: center;
-        }
-
-        .controls {
-            display: flex;
-            gap: 12px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
+        /* ── Tombol dasar ── */
         .btn {
-            background: var(--accent);
-            border: none;
-            color: white;
-            padding: 12px 26px;
-            border-radius: 30px;
-            cursor: pointer;
-            font-size: 1rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: transform 0.15s, opacity 0.15s, background 0.2s;
-            font-weight: 600;
-            min-height: 44px;
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            min-height: 64px; padding: 0 24px;
+            border: var(--line); border-radius: 16px;
+            background: var(--white); color: var(--ink);
+            font-size: 1.15rem; font-weight: 800;
+            transition: transform .08s ease, background-color .15s;
         }
-
-        .btn:active {
-            transform: scale(0.96);
-        }
-
-        .btn-primary {
-            background: var(--grad);
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.16);
-        }
-
-        .btn-ghost {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            color: var(--text-dim);
-        }
-
-        .btn-ghost:hover {
-            color: var(--text-light);
-            border-color: rgba(255, 255, 255, 0.35);
-        }
-
+        .btn:active { transform: translateY(2px) scale(.985); }
+        .btn-primary { background: var(--ink); color: var(--white); }
+        .btn:disabled { opacity: .4; pointer-events: none; }
         .btn-icon {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--line);
-            color: var(--text-light);
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            transition: background 0.2s;
+            width: 52px; height: 52px; display: inline-grid; place-items: center;
+            border: var(--line); border-radius: 14px; background: var(--white);
         }
+        .btn-icon:active { transform: scale(.94); }
 
-        .btn-icon:hover {
-            background: rgba(255, 255, 255, 0.16);
+        /* ── Balok: delapan ruas, satu per gerakan ── */
+        .beam { display: flex; gap: 6px; }
+        .seg {
+            position: relative; flex: 1; height: 16px; overflow: hidden;
+            border: var(--line); border-radius: 6px; background: var(--white);
         }
-
-        .btn-settings-float {
-            position: fixed;
-            top: calc(10px + var(--safe-top));
-            right: 10px;
-            z-index: 50;
+        .seg i {
+            position: absolute; inset: 0; background: var(--ink);
+            transform-origin: left center; transform: scaleX(0);
+            transition: transform 1s linear;
         }
-
-        /* Di lanskap roda gigi mengambang di pojok kanan atas, tepat di atas
-           strip progres. Sisakan ruang supaya tidak menimpa. */
-        @media (orientation: landscape) {
-            .progress-strip {
-                margin-right: 50px;
-            }
-        }
-
-        .right-panel {
-            grid-area: kanan;
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            min-height: 0;
-            gap: 12px;
-        }
-
-        .progress-strip {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 12px;
-        }
-
-        .progress-item {
-            flex: 1;
-            height: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            margin: 0 3px;
-            border-radius: 4px;
-            transition: all 0.3s;
-        }
-
-        .progress-item.active {
-            background: currentColor;
-            box-shadow: 0 0 10px currentColor;
-        }
-
-        .progress-item.completed {
-            background: #4ade80;
-        }
-
-        .pose-info-panel {
-            display: flex;
-            gap: 12px;
-        }
-
-        .pose-info-box {
-            flex: 1;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 12px;
-            padding: 12px 14px;
-            min-width: 0;
-        }
-
-        .pose-info-box.current {
-            border-left: 4px solid var(--color-high);
-        }
-
-        .pose-info-box.next {
-            opacity: 0.7;
-        }
-
-        .pose-info-label {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            opacity: 0.6;
-            margin-bottom: 4px;
-            letter-spacing: 1px;
-        }
-
-        .pose-info-name {
-            font-size: 1.1rem;
-            font-weight: bold;
-            line-height: 1.2;
-        }
-
-        .pose-info-alias {
-            font-size: 0.8rem;
-            opacity: 0.6;
-            margin-top: 2px;
-        }
-
-        .pose-visual {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            flex: 1;
-            background: #fbf3dc;
-            border-radius: 16px;
-            padding: 20px;
-            min-height: 0;
-        }
-
-        .pose-visual-img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            border-radius: 12px;
-        }
-
-        .rest-visual {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            color: #4a5568;
-            font-size: 1.3rem;
-            font-weight: 600;
-            background: #fbf3dc;
-            border-radius: 16px;
-        }
-
-        .rest-visual .ic {
-            width: 3em;
-            height: 3em;
-            stroke-width: 1.5;
-            animation: breathe 4s ease-in-out infinite;
-        }
-
-        /* ───────────── POTRET: timer atas, ilustrasi tengah, kontrol bawah ───────────── */
-        @media (orientation: portrait) {
-            .app {
-                grid-template-columns: 1fr;
-                grid-template-rows: auto 1fr auto;
-                grid-template-areas: "timer" "kanan" "kontrol";
-            }
-
-            /* Panel kiri dibubarkan; timer dan kontrol jadi anak grid langsung
-               supaya kontrol bisa duduk di bawah ilustrasi. */
-            .left-panel {
-                display: contents;
-            }
-
-            .timer-block {
-                grid-area: timer;
-                flex-direction: column-reverse;
-                padding: calc(14px + var(--safe-top)) 16px 4px;
-                gap: 8px;
-            }
-
-            .timer-container {
-                width: 200px;
-                height: 200px;
-            }
-
-            .timer-text {
-                font-size: 4.4rem;
-            }
-
-            .right-panel {
-                padding: 8px 16px;
-            }
-
-            .controls {
-                grid-area: kontrol;
-                padding: 12px 16px calc(16px + var(--safe-bottom));
-                background: var(--bg-panel);
-                border-top: 1px solid var(--line);
-            }
-
-            .controls .btn {
-                flex: 1;
-                max-width: 220px;
-            }
-        }
-
-        /* Potret sempit: HP */
-        @media (orientation: portrait) and (max-width: 480px) {
-            .timer-container {
-                width: 170px;
-                height: 170px;
-            }
-
-            .timer-text {
-                font-size: 3.6rem;
-            }
-
-            .pose-info-box {
-                padding: 10px 12px;
-            }
-
-            .pose-info-name {
-                font-size: 1rem;
-            }
-
-            .pose-visual {
-                padding: 12px;
-            }
-        }
-
-        /* HP potret yang pendek */
-        @media (orientation: portrait) and (max-height: 700px) {
-            .timer-container {
-                width: 140px;
-                height: 140px;
-            }
-
-            .timer-text {
-                font-size: 3rem;
-            }
-        }
-
-        /* ───────────── LANSKAP PENDEK: HP mendatar ───────────── */
-        @media (orientation: landscape) and (max-height: 500px) {
-            .left-panel {
-                width: auto;
-                padding: 10px;
-                gap: 10px;
-            }
-
-            .app {
-                grid-template-columns: 40% 1fr;
-            }
-
-            .timer-container {
-                width: 130px;
-                height: 130px;
-            }
-
-            .timer-text {
-                font-size: 2.8rem;
-            }
-
-            .timer-circle,
-            .timer-progress {
-                stroke-width: 7;
-            }
-
-            .phase-label {
-                font-size: 0.72rem;
-                letter-spacing: 1px;
-            }
-
-            .controls {
-                gap: 8px;
-            }
-
-            .btn {
-                padding: 8px 18px;
-                font-size: 0.9rem;
-                min-height: 38px;
-            }
-
-            .btn-settings-float {
-                top: 6px;
-                right: 6px;
-                width: 36px;
-                height: 36px;
-                font-size: 0.95rem;
-            }
-
-            .right-panel {
-                padding: 10px;
-                gap: 8px;
-            }
-
-            .progress-strip {
-                padding: 6px;
-            }
-
-            .progress-item {
-                height: 6px;
-                margin: 0 2px;
-            }
-
-            .pose-info-panel {
-                gap: 8px;
-            }
-
-            .pose-info-box {
-                padding: 7px 10px;
-                border-radius: 10px;
-            }
-
-            .pose-info-label {
-                font-size: 0.6rem;
-                margin-bottom: 2px;
-            }
-
-            .pose-info-name {
-                font-size: 0.9rem;
-            }
-
-            .pose-info-alias {
-                font-size: 0.7rem;
-            }
-
-            .pose-visual {
-                padding: 10px;
-                border-radius: 12px;
-            }
-        }
-
-        @media (orientation: landscape) and (max-height: 340px) {
-            .timer-container {
-                width: 104px;
-                height: 104px;
-            }
-
-            .timer-text {
-                font-size: 2.2rem;
-            }
-
-            .left-panel {
-                gap: 6px;
-            }
-
-            .timer-block {
-                gap: 6px;
-            }
-        }
-
-        /* ───────────── LAYAR PENUH: awal, hitung mundur, selesai ───────────── */
-        .overlay {
-            position: fixed;
-            inset: 0;
-            background: var(--bg-dark);
-            z-index: 100;
-            display: flex;
-            flex-direction: column;
-            /* "safe center": kalau isinya lebih tinggi dari layar, jatuh ke
-               flex-start supaya bagian atas tetap bisa di-scroll. */
-            justify-content: center;
-            justify-content: safe center;
-            align-items: center;
-            padding: 24px;
-            padding-top: calc(24px + var(--safe-top));
-            padding-bottom: calc(24px + var(--safe-bottom));
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .overlay.translucent {
-            background: rgba(26, 26, 46, 0.92);
-            backdrop-filter: blur(6px);
-        }
-
-        .overlay.hidden {
-            display: none;
-        }
-
-        /* Layar awal */
-        #startOverlay {
-            background:
-                radial-gradient(ellipse 70% 55% at 15% 0%, rgba(102, 126, 234, 0.22), transparent 60%),
-                radial-gradient(ellipse 60% 50% at 100% 100%, rgba(118, 75, 162, 0.22), transparent 60%),
-                var(--bg-dark);
-        }
-
-        .start-content {
-            width: 100%;
-            max-width: 900px;
-            background: rgba(22, 33, 62, 0.75);
-            border: 1px solid var(--line);
-            border-radius: 24px;
-            padding: 28px 32px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
-        }
-
-        .start-head {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 16px;
-            margin-bottom: 22px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .brand-logo {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            flex: none;
-        }
-
-        .brand h1 {
-            font-size: 1.9rem;
-            line-height: 1.1;
-            letter-spacing: -0.5px;
-        }
-
-        .brand p {
-            font-size: 0.9rem;
-            color: var(--text-dim);
-            margin-top: 4px;
-        }
-
-        .start-grid {
-            display: grid;
-            grid-template-columns: 1.05fr 1fr;
-            gap: 20px 32px;
-        }
-
-        .field {
-            margin-bottom: 18px;
-        }
-
-        .field:last-child {
-            margin-bottom: 0;
-        }
-
-        .field-label {
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: var(--text-dim);
-            margin-bottom: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-        }
-
-        .field-label small {
-            text-transform: none;
-            letter-spacing: 0;
-            font-size: 0.78rem;
-        }
-
-        .time-selector {
-            display: grid;
-            grid-template-columns: repeat(9, 1fr);
-            gap: 6px;
-        }
-
-        #restSelector {
-            grid-template-columns: repeat(4, 1fr);
-        }
-
-        .time-btn {
-            background: rgba(255, 255, 255, 0.07);
-            border: 2px solid transparent;
-            color: white;
-            padding: 8px 0;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: all 0.2s;
-            min-width: 0;
-            min-height: 40px;
-        }
-
-        .time-btn:hover {
-            background: rgba(255, 255, 255, 0.14);
-        }
-
-        .time-btn.active {
-            background: var(--grad);
-            border-color: rgba(255, 255, 255, 0.3);
-        }
-
-        .toggle-row {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .toggle {
-            flex: 1 1 140px;
-            background: rgba(255, 255, 255, 0.07);
-            border: 2px solid transparent;
-            color: white;
-            padding: 10px 14px;
-            border-radius: 12px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.2s;
-            text-align: left;
-        }
-
-        .toggle .ic {
-            width: 1.3em;
-            height: 1.3em;
-        }
-
-        .toggle:hover {
-            background: rgba(255, 255, 255, 0.14);
-        }
-
-        .toggle.active {
-            background: var(--grad);
-            border-color: rgba(255, 255, 255, 0.3);
-        }
-
-        .toggle.inactive {
-            opacity: 0.55;
-        }
-
-        .toggle-state {
-            margin-left: auto;
-            font-size: 0.72rem;
-            font-weight: 500;
-            opacity: 0.75;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .pose-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
+        .seg.done i { transform: scaleX(1); }
+        .beam-hero .seg { height: 26px; background: var(--c); border-radius: 8px; }
+        .beam-hero .seg.off { background: var(--white); border-style: dashed; opacity: .55; }
+
+        /* ═══ Layar latihan ═══ */
+        .app {
+            height: 100dvh; display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+            grid-template-areas: "top" "timer" "art" "info" "controls";
+            padding: calc(var(--safe-t) + 14px) var(--pad) 0;
             gap: 8px;
         }
+        .app .top { grid-area: top; display: grid; gap: 10px; }
+        .step {
+            font-size: .95rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+            font-stretch: 100%; display: flex; justify-content: space-between;
+        }
+        .timer {
+            grid-area: timer; text-align: center;
+            font-size: clamp(120px, min(54vw, 31dvh), 340px);
+            font-weight: 900; font-stretch: 62%; line-height: .86; letter-spacing: -.01em;
+            font-variant-numeric: tabular-nums; padding-top: 4px;
+        }
+        .timer.tick { animation: tick .35s ease-out; }
+        @keyframes tick { from { transform: scale(1.06); } to { transform: scale(1); } }
+        .art {
+            grid-area: art; min-height: 0; display: flex; align-items: center; justify-content: center;
+            position: relative;
+        }
+        .art img {
+            max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block;
+        }
+        .art.enter img { animation: masuk .38s cubic-bezier(.2, .8, .2, 1); }
+        @keyframes masuk { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+        .rest-tag {
+            position: absolute; top: 0; left: 0;
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 14px; border: var(--line); border-radius: 10px; background: var(--ink); color: var(--white);
+            font-size: 1rem; font-weight: 800;
+        }
+        .rest-tag .ic { animation: napas 4s ease-in-out infinite; }
+        @keyframes napas { 50% { transform: scale(1.25); } }
 
-        .pose-mini {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 9px 10px 9px 12px;
-            border-radius: 10px;
-            border-left: 3px solid;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            transition: opacity 0.2s, background 0.2s;
-            user-select: none;
-            min-height: 48px;
+        .info { grid-area: info; display: grid; gap: 10px; padding-top: 6px; }
+        .pose-name {
+            font-size: clamp(28px, 8.2vw, 46px); font-weight: 900; font-stretch: 78%;
+            line-height: 1; letter-spacing: -.005em;
+        }
+        .pose-alias { font-size: 1rem; font-weight: 700; color: var(--mute); margin-top: 4px; }
+        .cue {
+            min-height: 3.6em; display: flex; align-items: center; gap: 12px;
+            padding: 10px 14px; border: var(--line); border-radius: 14px; background: var(--white);
+            font-size: 1.15rem; font-weight: 700; line-height: 1.25;
+        }
+        .cue .ic { width: 1.5em; height: 1.5em; }
+        .cue span { transition: opacity .25s; }
+        .cue.swap span { opacity: 0; }
+        .next {
+            display: flex; align-items: center; gap: 12px; min-height: 44px;
+            font-size: .95rem; font-weight: 700; color: var(--mute);
+        }
+        .next img { width: 64px; height: 44px; object-fit: contain; object-position: center bottom; }
+        .next b { color: var(--ink); font-weight: 800; font-size: 1.05rem; }
+        .controls {
+            grid-area: controls; display: grid; grid-template-columns: 1.5fr 1fr; gap: 12px;
+            padding: 10px 0 max(18px, var(--safe-b));
+        }
+        .controls .btn { min-height: 68px; font-size: 1.25rem; }
+        .app[data-fase="jeda"] .cue { background: var(--paper); }
+        .app[data-fase="jeda"] .art { padding-top: 48px; }
+
+        @media (max-height: 700px) and (orientation: portrait) {
+            .timer { font-size: clamp(96px, min(40vw, 22dvh), 240px); }
+            .cue { min-height: 3em; font-size: 1.05rem; padding: 8px 12px; }
+            .next { min-height: 36px; }
+            .controls .btn { min-height: 60px; }
+        }
+        @media (orientation: landscape) and (min-width: 600px) {
+            .app {
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+                grid-template-rows: auto auto minmax(0, 1fr) auto;
+                grid-template-areas: "top art" "timer art" "info art" "controls art";
+                column-gap: 28px;
+            }
+            .timer { font-size: clamp(90px, min(24vw, 36dvh), 260px); text-align: left; }
+            .art { align-items: center; padding-bottom: 12px; }
+            .info { align-content: start; }
+            .cue { min-height: 0; }
+            .controls { padding-bottom: max(14px, var(--safe-b)); }
+            .controls .btn { min-height: 56px; }
         }
 
-        .pose-mini:hover {
-            background: rgba(255, 255, 255, 0.09);
+        /* ═══ Lapisan layar ═══ */
+        .overlay {
+            position: fixed; inset: 0; z-index: 20; background: var(--paper);
+            overflow-y: auto; overscroll-behavior: contain;
         }
 
-        .pose-mini.disabled {
-            opacity: 0.4;
+        /* ── Layar awal ── */
+        .start-content { max-width: 560px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; }
+        .start-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: calc(var(--safe-t) + 14px) var(--pad) 0;
         }
-
-        .pose-check {
-            width: 17px;
-            height: 17px;
-            flex: none;
-            cursor: pointer;
-            accent-color: #667eea;
+        .wordmark { font-size: 1.7rem; font-weight: 900; font-stretch: 70%; letter-spacing: .02em; text-transform: uppercase; }
+        .hero { padding: 18px var(--pad) 8px; }
+        .hero-kicker { font-size: .95rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+        .hero-num { display: flex; align-items: flex-end; gap: 12px; margin: 2px 0 14px; }
+        #heroSeconds {
+            font-size: clamp(110px, 38vw, 190px); font-weight: 900; font-stretch: 62%;
+            line-height: .82; letter-spacing: -.01em; font-variant-numeric: tabular-nums;
         }
+        .hero-unit { font-size: 1.5rem; font-weight: 800; font-stretch: 80%; line-height: 1; padding-bottom: 6px; }
+        .hero-status { margin-top: 14px; font-size: 1.02rem; font-weight: 700; color: var(--mute); line-height: 1.35; }
+        .hero-status b { color: var(--ink); }
 
-        .pose-mini-text {
-            min-width: 0;
-            line-height: 1.2;
+        .section { padding: 22px var(--pad) 0; }
+        .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+        .section-head h2 {
+            font-size: 1.05rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; font-stretch: 100%;
         }
+        .section-head small { font-size: .95rem; font-weight: 700; color: var(--mute); }
 
-        .pose-mini-name {
-            font-size: 0.85rem;
-            font-weight: 600;
-            display: block;
+        .presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .preset {
+            display: grid; gap: 2px; justify-items: start; text-align: left;
+            min-height: 68px; padding: 10px 14px; border: var(--line); border-radius: 14px; background: var(--white);
+            font-size: 1.1rem; font-weight: 800;
         }
+        .preset small { font-size: .85rem; font-weight: 700; color: var(--mute); }
+        .preset.active { background: var(--ink); color: var(--white); }
+        .preset.active small { color: #D5D8DD; }
 
-        .pose-mini-alias {
-            font-size: 0.72rem;
-            opacity: 0.55;
-            display: block;
-            margin-top: 1px;
+        .time-selector { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+        .time-selector.rest { grid-template-columns: repeat(4, 1fr); }
+        .time-btn {
+            min-height: 52px; border: var(--line); border-radius: 12px; background: var(--white);
+            font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums;
         }
+        .time-btn.active { background: var(--ink); color: var(--white); }
+        .field + .field { margin-top: 18px; }
+        .field-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 1rem; font-weight: 800; }
+        .field-label small { font-weight: 700; color: var(--mute); }
 
-        .start-foot {
-            margin-top: 22px;
-            padding-top: 18px;
-            border-top: 1px solid var(--line);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            flex-wrap: wrap;
+        .toggle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .toggle {
+            display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 10px; text-align: left;
+            min-height: 72px; padding: 10px 14px; border: var(--line); border-radius: 14px;
+            background: #D6F36E; font-size: 1.05rem; font-weight: 800;
         }
+        .toggle .ic { grid-row: span 2; width: 1.6em; height: 1.6em; }
+        .toggle-state { font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .toggle.inactive { background: var(--white); color: var(--mute); }
 
-        .total-time {
-            color: var(--text-dim);
-            font-size: 0.9rem;
+        .pose-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .pose-card {
+            position: relative; display: grid; border: var(--line); border-radius: 16px;
+            background: var(--c); overflow: hidden;
         }
-
-        .total-time strong {
-            color: var(--text-light);
-            font-size: 1.05rem;
+        .pose-card.disabled { background: var(--white); }
+        .pose-card.disabled .pc-art { opacity: .35; filter: grayscale(1); }
+        .pc-main { display: grid; grid-template-rows: 96px 1fr; height: 100%; text-align: left; padding: 0; width: 100%; }
+        .pc-art { height: 96px; display: flex; align-items: flex-end; justify-content: center; padding: 10px 10px 0; }
+        .pc-art img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .pc-text { padding: 8px 12px 12px; border-top: var(--line); background: var(--white); min-height: 66px; }
+        .pc-name { display: block; font-size: 1rem; font-weight: 800; line-height: 1.15; padding-right: 30px; }
+        .pc-alias { display: block; font-size: .85rem; font-weight: 700; color: var(--mute); margin-top: 2px; }
+        .pc-num {
+            position: absolute; top: 8px; left: 8px; width: 30px; height: 30px; display: grid; place-items: center;
+            border: var(--line); border-radius: 50%; background: var(--white); font-size: .95rem; font-weight: 900;
         }
-
-        .start-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
+        .pose-card.disabled .pc-num { background: transparent; }
+        .pc-info {
+            position: absolute; bottom: 4px; right: 4px; width: 44px; height: 44px; display: grid; place-items: center;
+            border-radius: 12px;
         }
+        .pc-info .ic { width: 1.5em; height: 1.5em; }
 
-        .btn-start-main {
-            font-size: 1.1rem;
-            padding: 14px 34px;
+        .tips { display: grid; gap: 10px; }
+        .tip-btn {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left;
+            min-height: 64px; padding: 10px 16px; border: var(--line); border-radius: 14px; background: var(--white);
+            font-size: 1.05rem; font-weight: 800;
         }
+        .tip-btn small { display: block; font-size: .9rem; font-weight: 700; color: var(--mute); margin-top: 2px; }
+        .btn-install { width: 100%; margin-top: 12px; min-height: 56px; }
+        .install-hint { margin-top: 10px; font-size: .95rem; font-weight: 600; color: var(--mute); line-height: 1.4; }
+        .install-hint .ic { vertical-align: -.2em; }
 
-        .install-hint {
-            width: 100%;
-            font-size: 0.85rem;
-            color: var(--text-dim);
-            background: rgba(255, 255, 255, 0.05);
-            padding: 10px 14px;
-            border-radius: 10px;
+        .dock {
+            position: sticky; bottom: 0; margin-top: 26px;
+            display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px;
+            padding: 12px var(--pad) max(14px, var(--safe-b));
+            background: var(--paper); border-top: var(--line);
         }
+        .total-time { font-size: .95rem; font-weight: 700; color: var(--mute); line-height: 1.25; }
+        .total-time strong { display: block; font-size: 1.2rem; color: var(--ink); font-weight: 900; }
+        .btn-start-main { min-height: 68px; padding: 0 32px; font-size: 1.3rem; }
 
-        /* Hitung mundur */
+        /* ── Hitung mundur ── */
+        .count-screen {
+            display: grid; place-items: center; align-content: center; gap: 10px; text-align: center;
+            background: var(--tint); padding: var(--pad);
+        }
         .countdown-big {
-            font-size: 6rem;
-            font-weight: bold;
-            line-height: 1;
-            margin: 10px 0 16px;
-            animation: pulse 1s ease-in-out;
-            font-variant-numeric: tabular-nums;
+            font-size: min(62vw, 42dvh); font-weight: 900; font-stretch: 62%; line-height: .85;
         }
+        .count-label { font-size: 1.3rem; font-weight: 800; }
+        .count-pose { font-size: 1rem; font-weight: 700; color: var(--mute); }
+        .count-screen img { max-width: min(80vw, 360px); max-height: 22dvh; margin-top: 10px; }
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-        }
-
-        /* Selesai */
+        /* ── Selesai ── */
         .finish-content {
-            text-align: center;
-            max-width: 560px;
-            width: 100%;
+            max-width: 560px; margin: 0 auto; min-height: 100%;
+            padding: calc(var(--safe-t) + 28px) var(--pad) max(22px, var(--safe-b));
+            display: flex; flex-direction: column; gap: 18px;
         }
-
         .finish-content h2 {
-            color: #4ade80;
-            font-size: 2.2rem;
-            margin-bottom: 10px;
+            font-size: clamp(48px, 15vw, 78px); font-weight: 900; font-stretch: 62%; line-height: .9;
+            text-transform: uppercase;
         }
-
-        .finish-content > p {
-            color: var(--text-dim);
+        .finish-lead { font-size: 1.1rem; font-weight: 700; color: var(--mute); }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .stat-box { padding: 12px; border: var(--line); border-radius: 14px; background: var(--white); }
+        .stat-value { font-size: 2.2rem; font-weight: 900; font-stretch: 70%; line-height: 1; }
+        .stat-label { font-size: .85rem; font-weight: 700; color: var(--mute); margin-top: 4px; }
+        .streak-card { padding: 14px; border: var(--line); border-radius: 14px; background: #D6F36E; }
+        .streak-top { display: flex; justify-content: space-between; gap: 10px; font-size: 1.05rem; font-weight: 900; }
+        .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
+        .week div {
+            display: grid; justify-items: center; gap: 4px; font-size: .8rem; font-weight: 800;
         }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            margin: 28px 0;
+        .week i {
+            width: 100%; max-width: 38px; aspect-ratio: 1; border: var(--line); border-radius: 50%; background: var(--white);
         }
+        .week .on i { background: var(--ink); }
+        .week .today i { outline: 3px solid var(--ink); outline-offset: 2px; }
+        .fact { padding: 14px; border: 2.5px dashed var(--ink); border-radius: 14px; font-size: 1rem; font-weight: 600; line-height: 1.4; }
+        .fact b { font-weight: 900; }
+        .finish-actions { display: grid; gap: 10px; margin-top: auto; }
 
-        .stat-box {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 18px 10px;
-            border-radius: 12px;
+        /* ── Lembar bawah (detail gerakan, info, teks suara) ── */
+        .sheet {
+            position: fixed; inset: 0; z-index: 40; display: none;
+            background: rgba(18, 16, 14, .55);
         }
-
-        .stat-value {
-            font-size: 1.9rem;
-            font-weight: bold;
-            color: #8b9cf4;
-            font-variant-numeric: tabular-nums;
+        .sheet.active { display: flex; align-items: flex-end; justify-content: center; }
+        .sheet-box {
+            width: 100%; max-width: 620px; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain;
+            background: var(--paper); border: var(--line); border-bottom: 0; border-radius: 22px 22px 0 0;
+            padding: 0 var(--pad) max(22px, var(--safe-b));
+            animation: naik .28s cubic-bezier(.2, .8, .2, 1);
         }
-
-        .stat-label {
-            font-size: 0.85rem;
-            opacity: 0.7;
-            margin-top: 4px;
+        @keyframes naik { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+        .sheet-head {
+            position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 16px 0 12px; background: var(--paper);
         }
-
-        .finish-actions {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            flex-wrap: wrap;
+        .sheet-head h2 { font-size: 1.35rem; font-weight: 900; font-stretch: 80%; line-height: 1.1; }
+        .sheet h3 { font-size: 1rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; margin: 22px 0 10px; }
+        .sheet p, .sheet li { font-size: 1.05rem; font-weight: 600; line-height: 1.45; }
+        .sheet ul, .sheet ol { padding-left: 1.3em; display: grid; gap: 8px; }
+        .sheet-art {
+            display: flex; justify-content: center; align-items: flex-end; height: 190px; padding: 14px 14px 0;
+            border: var(--line); border-radius: 16px;
         }
-
-        /* ───────────── MODAL TEKS PANDUAN ───────────── */
-        .modal {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.7);
-            z-index: 200;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            padding: 16px;
+        .sheet-art img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .chips { list-style: none; padding: 0 !important; display: flex !important; flex-wrap: wrap; gap: 8px !important; }
+        .chips li {
+            padding: 6px 12px; border: var(--line); border-radius: 10px; background: var(--white);
+            font-size: .95rem; font-weight: 800;
         }
-
-        .modal.active {
-            display: flex;
-        }
-
-        .modal-content {
-            background: var(--bg-panel);
-            border: 1px solid var(--line);
-            border-radius: 20px;
-            padding: 22px 24px;
-            max-width: 640px;
-            width: 100%;
-            max-height: min(88vh, 88dvh);
-            overflow-y: auto;
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-            gap: 12px;
-        }
-
-        .modal h2 {
-            font-size: 1.25rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .modal-tip {
-            margin-bottom: 18px;
-            padding: 10px 14px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 10px;
-            font-size: 0.88rem;
-            color: var(--text-dim);
-            line-height: 1.5;
-        }
-
-        .tts-group {
-            margin-bottom: 14px;
-            padding: 14px;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 12px;
-            border-left: 4px solid;
-        }
-
-        .tts-group h3 {
-            font-size: 0.95rem;
-            margin-bottom: 8px;
-        }
-
-        .tts-group h3 small {
-            font-weight: 400;
-            opacity: 0.6;
-        }
-
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .two > div { padding: 12px; border: var(--line); border-radius: 14px; background: var(--white); }
+        .two h3 { margin: 0 0 6px; font-size: .9rem; }
+        .two p { font-size: .98rem; }
+        .careful { padding: 12px 14px; border: var(--line); border-radius: 14px; background: #FFE066; }
+        .sources { font-size: .9rem !important; color: var(--mute); }
+        .sources a { color: inherit; }
+        .modal-tip { font-size: 1rem; font-weight: 600; line-height: 1.45; padding: 12px 14px; border: var(--line); border-radius: 14px; background: var(--white); }
+        .tts-group { margin-top: 16px; padding: 12px; border: var(--line); border-radius: 14px; background: var(--white); }
+        .tts-group h3 { margin: 0 0 8px; letter-spacing: 0; text-transform: none; font-size: 1.05rem; }
+        .tts-group h3 small { font-weight: 700; color: var(--mute); }
         .tts-group textarea {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: white;
-            padding: 10px;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 0.9rem;
-            resize: vertical;
-            min-height: 56px;
-            line-height: 1.4;
+            width: 100%; min-height: 84px; resize: vertical; margin-bottom: 8px; padding: 10px 12px;
+            border: var(--line); border-radius: 10px; background: var(--paper);
+            font: inherit; font-size: 1rem; font-weight: 600; line-height: 1.4; color: var(--ink);
         }
-
-        .tts-group .btn {
-            margin-top: 8px;
-            width: 100%;
-            min-height: 40px;
-            padding: 8px 16px;
-            font-size: 0.9rem;
-        }
-
-        .voice-test {
-            margin-top: 18px;
-            padding: 14px;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 12px;
-        }
-
-        .voice-test strong {
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .volume-control {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: 10px;
-            font-size: 0.9rem;
-        }
-
-        .volume-control > span:first-child {
-            width: 84px;
-            flex: none;
-            color: var(--text-dim);
-        }
-
-        .volume-control > span:last-child {
-            width: 48px;
-            text-align: right;
-            font-variant-numeric: tabular-nums;
-        }
-
-        input[type="range"] {
-            flex: 1;
-            accent-color: #667eea;
-        }
-
-        .modal-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 18px;
-            flex-wrap: wrap;
-        }
-
-        .modal-actions .btn {
-            flex: 1;
-        }
-
-        /* Animasi napas */
-        @keyframes breathe {
-            0%, 100% { opacity: 0.55; transform: scale(0.96); }
-            50% { opacity: 1; transform: scale(1.04); }
-        }
-
-        /* ───────────── LAYAR AWAL DI LAYAR KECIL ───────────── */
-        @media (max-width: 768px) {
-            .overlay {
-                padding: 16px;
-                padding-top: calc(16px + var(--safe-top));
-                padding-bottom: calc(16px + var(--safe-bottom));
-            }
-
-            .start-content {
-                padding: 16px 16px 18px;
-                border-radius: 18px;
-            }
-
-            .brand-logo {
-                width: 44px;
-                height: 44px;
-            }
-
-            .brand h1 {
-                font-size: 1.6rem;
-            }
-
-            .brand p {
-                font-size: 0.82rem;
-            }
-
-            .start-grid {
-                grid-template-columns: 1fr;
-                gap: 0;
-            }
-
-            .start-grid .col + .col {
-                margin-top: 18px;
-            }
-
-            #timeSelector {
-                grid-template-columns: repeat(5, 1fr);
-            }
-
-            .time-btn {
-                padding: 9px 0;
-                font-size: 0.85rem;
-                min-height: 44px;
-            }
-
-            .toggle {
-                flex-basis: 100%;
-            }
-
-            .pose-grid {
-                gap: 6px;
-            }
-
-            .pose-mini {
-                padding: 8px 8px 8px 10px;
-                gap: 8px;
-            }
-
-            .pose-mini-name {
-                font-size: 0.8rem;
-            }
-
-            .pose-mini-alias {
-                font-size: 0.68rem;
-            }
-
-            .start-foot {
-                flex-direction: column;
-                align-items: stretch;
-                text-align: center;
-                margin-top: 14px;
-                padding-top: 14px;
-                gap: 12px;
-            }
-
-            /* Potret HP: rapatkan supaya layar awal muat tanpa scroll di 390x844. */
-            .start-head {
-                margin-bottom: 16px;
-            }
-
-            .field {
-                margin-bottom: 14px;
-            }
-
-            .toggle {
-                padding: 8px 14px;
-            }
-
-            .pose-mini {
-                min-height: 44px;
-                padding: 6px 8px 6px 10px;
-            }
-
-            .start-actions {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .btn-start-main {
-                width: 100%;
-            }
-
-            .countdown-big {
-                font-size: 4.5rem;
-            }
-
-            .finish-content h2 {
-                font-size: 1.6rem;
-            }
-
-            .stats {
-                gap: 8px;
-                margin: 18px 0;
-            }
-
-            .stat-box {
-                padding: 12px 6px;
-            }
-
-            .stat-value {
-                font-size: 1.4rem;
-            }
-
-            .stat-label {
-                font-size: 0.72rem;
-            }
-
-            .modal-content {
-                padding: 18px 16px;
-                border-radius: 16px;
-            }
-        }
-
-        /* HP mendatar: layar awal dipadatkan supaya muat tanpa banyak scroll.
-           Di lanskap kita punya banyak LEBAR dan sedikit TINGGI, jadi dua
-           kolom dipertahankan dan jarak vertikal dirapatkan. */
-        @media (orientation: landscape) and (max-height: 500px) {
-            .overlay {
-                padding: 10px 14px;
-            }
-
-            .start-content {
-                padding: 14px 18px;
-                border-radius: 16px;
-                max-width: 100%;
-            }
-
-            .start-head {
-                margin-bottom: 10px;
-            }
-
-            .brand-logo {
-                width: 34px;
-                height: 34px;
-                border-radius: 9px;
-            }
-
-            .brand h1 {
-                font-size: 1.25rem;
-            }
-
-            .brand p {
-                font-size: 0.75rem;
-                margin-top: 1px;
-            }
-
-            .start-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 0 20px;
-            }
-
-            .start-grid .col + .col {
-                margin-top: 0;
-            }
-
-            .field {
-                margin-bottom: 10px;
-            }
-
-            .field-label {
-                font-size: 0.68rem;
-                margin-bottom: 5px;
-            }
-
-            .time-selector {
-                gap: 4px;
-            }
-
-            #timeSelector {
-                grid-template-columns: repeat(9, 1fr);
-            }
-
-            .time-btn {
-                padding: 6px 0;
-                font-size: 0.78rem;
-                min-height: 34px;
-            }
-
-            .toggle {
-                padding: 7px 10px;
-                font-size: 0.8rem;
-                gap: 8px;
-                flex-basis: 120px;
-            }
-
-            .toggle-state {
-                font-size: 0.62rem;
-            }
-
-            .pose-grid {
-                gap: 5px;
-            }
-
-            .pose-mini {
-                padding: 5px 6px 5px 8px;
-                min-height: 36px;
-                gap: 7px;
-            }
-
-            .pose-check {
-                width: 15px;
-                height: 15px;
-            }
-
-            .pose-mini-name {
-                font-size: 0.74rem;
-            }
-
-            .pose-mini-alias {
-                display: none;
-            }
-
-            .start-foot {
-                margin-top: 10px;
-                padding-top: 10px;
-                flex-direction: row;
-                align-items: center;
-                text-align: left;
-            }
-
-            .start-actions {
-                flex-direction: row;
-                align-items: center;
-            }
-
-            .btn-start-main {
-                width: auto;
-                font-size: 0.95rem;
-                padding: 9px 24px;
-                min-height: 40px;
-            }
-
-            .total-time {
-                font-size: 0.8rem;
-            }
-
-            .total-time strong {
-                font-size: 0.9rem;
-            }
-
-            .install-hint {
-                font-size: 0.75rem;
-                padding: 6px 10px;
-            }
-
-            .countdown-big {
-                font-size: 4rem;
-                margin: 4px 0 8px;
-            }
-
-            .stats {
-                margin: 12px 0;
-                gap: 8px;
-            }
-
-            .stat-box {
-                padding: 10px 6px;
-            }
-
-            .stat-value {
-                font-size: 1.3rem;
-            }
-
-            .stat-label {
-                font-size: 0.7rem;
-            }
-
-            .finish-content h2 {
-                font-size: 1.5rem;
-                margin-bottom: 4px;
-            }
-
-            .modal-content {
-                padding: 14px 16px;
-                max-height: 94dvh;
-            }
-        }
+        .tts-group .btn { min-height: 48px; font-size: 1rem; }
+        .voice-test { margin-top: 18px; display: grid; gap: 12px; }
+        .volume-control { display: grid; grid-template-columns: 84px 1fr 52px; align-items: center; gap: 10px; font-size: 1rem; font-weight: 700; }
+        .volume-control input { width: 100%; accent-color: var(--ink); height: 32px; }
+        .modal-actions { display: grid; gap: 10px; margin-top: 18px; }
+        .modal-actions .btn { min-height: 56px; font-size: 1.05rem; }
 
         @media (prefers-reduced-motion: reduce) {
-            .countdown-big,
-            .rest-visual .ic {
-                animation: none;
-            }
+            *, *::before, *::after { animation: none !important; transition: none !important; }
         }
     </style>
 </head>
@@ -1426,145 +458,166 @@
             <path d="M3 7v6h6"></path>
             <path d="M21 17a9 9 0 0 0-15-6.7L3 13"></path>
         </symbol>
+        <symbol id="i-info" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <path d="M12 11v6M12 7.5h.01"></path>
+        </symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24">
+            <path d="M9 5l7 7-7 7"></path>
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+            <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+        </symbol>
+        <symbol id="i-target" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="4.5"></circle>
+        </symbol>
     </svg>
 
     <!-- Layar latihan -->
-    <main class="app" id="app">
-        <section class="left-panel">
-            <div class="timer-block">
-                <div class="timer-container">
-                    <svg class="timer-svg" viewBox="0 0 100 100" aria-hidden="true">
-                        <circle class="timer-circle" cx="50" cy="50" r="45"></circle>
-                        <circle class="timer-progress" id="progressCircle" cx="50" cy="50" r="45"
-                                stroke-dasharray="283" stroke-dashoffset="0"></circle>
-                    </svg>
-                    <div class="timer-text" id="timerDisplay" aria-live="off">20</div>
-                </div>
-                <div class="phase-label" id="phaseLabel">Persiapan</div>
+    <main class="app" id="app" data-fase="tahan">
+        <header class="top">
+            <div class="step"><span id="phaseLabel">Persiapan</span></div>
+            <div class="beam" id="progressStrip" aria-hidden="true"></div>
+        </header>
+
+        <div class="timer" id="timerDisplay" aria-live="off">20</div>
+
+        <div class="art" id="art">
+            <img id="poseVisualImg" src="gambar/1_high_plank.webp" alt="Ilustrasi gerakan">
+            <div class="rest-tag hidden" id="restVisual">
+                <svg class="ic"><use href="#i-wind"></use></svg>
+                <span>Atur napas</span>
             </div>
+        </div>
 
-            <div class="controls">
-                <button class="btn btn-secondary" id="btnPause" onclick="togglePause()">
-                    <svg class="ic solid"><use href="#i-pause"></use></svg>
-                    <span id="btnPauseLabel">Jeda</span>
-                </button>
-                <button class="btn btn-ghost" id="btnStop" onclick="stopWorkout()">
-                    <svg class="ic"><use href="#i-stop"></use></svg>
-                    <span>Berhenti</span>
-                </button>
+        <section class="info" id="currentPoseBox">
+            <div>
+                <div class="pose-name" id="currentPoseName">Plank Tangan Lurus</div>
+                <div class="pose-alias" id="currentPoseAlias">High Plank</div>
             </div>
-        </section>
-
-        <section class="right-panel">
-            <div class="progress-strip" id="progressStrip" aria-hidden="true"></div>
-
-            <div class="pose-info-panel">
-                <div class="pose-info-box current" id="currentPoseBox">
-                    <div class="pose-info-label">Sekarang</div>
-                    <div class="pose-info-name" id="currentPoseName">Plank Tangan Lurus</div>
-                    <div class="pose-info-alias" id="currentPoseAlias">High Plank</div>
-                </div>
-                <div class="pose-info-box next">
-                    <div class="pose-info-label">Berikutnya</div>
-                    <div class="pose-info-name" id="nextPoseName">Plank Siku</div>
-                    <div class="pose-info-alias" id="nextPoseAlias">Low Plank</div>
-                </div>
+            <div class="cue" id="cueBox" aria-live="off">
+                <svg class="ic"><use href="#i-target"></use></svg>
+                <span id="cueText"></span>
             </div>
-
-            <div class="pose-visual">
-                <img class="pose-visual-img" id="poseVisualImg" src="1_high_plank.png" alt="Ilustrasi gerakan">
-                <div class="rest-visual hidden" id="restVisual">
-                    <svg class="ic"><use href="#i-wind"></use></svg>
-                    <span>Atur napas</span>
-                </div>
+            <div class="next" id="nextBox">
+                <img id="nextPoseThumb" src="gambar/kecil/2_low_plank.webp" alt="">
+                <div>Berikutnya<br><b id="nextPoseName">Plank Siku</b></div>
+                <span id="nextPoseAlias" hidden></span>
             </div>
         </section>
+
+        <div class="controls">
+            <button class="btn btn-primary" id="btnPause" onclick="togglePause()">
+                <svg class="ic solid"><use href="#i-pause"></use></svg>
+                <span id="btnPauseLabel">Jeda</span>
+            </button>
+            <button class="btn" id="btnStop" onclick="stopWorkout()">
+                <svg class="ic"><use href="#i-stop"></use></svg>
+                <span>Berhenti</span>
+            </button>
+        </div>
     </main>
-
-    <button class="btn-icon btn-settings-float" onclick="openSettings()" title="Teks panduan suara" aria-label="Teks panduan suara">
-        <svg class="ic"><use href="#i-gear"></use></svg>
-    </button>
 
     <!-- Layar awal -->
     <div class="overlay" id="startOverlay">
         <div class="start-content">
             <header class="start-head">
-                <div class="brand">
-                    <img class="brand-logo" src="favicon.svg" alt="" width="52" height="52">
-                    <div>
-                        <h1>Plank</h1>
-                        <p>Latihan perut 160 detik. Delapan gerakan, dipandu suara.</p>
-                    </div>
-                </div>
+                <div class="wordmark">Plank</div>
                 <button class="btn-icon" onclick="openSettings()" title="Teks panduan suara" aria-label="Teks panduan suara">
                     <svg class="ic"><use href="#i-gear"></use></svg>
                 </button>
             </header>
 
-            <div class="start-grid">
-                <div class="col">
-                    <div class="field">
-                        <div class="field-label"><span>Lama tiap gerakan</span><small>detik</small></div>
-                        <div class="time-selector" id="timeSelector"></div>
-                    </div>
-                    <div class="field">
-                        <div class="field-label"><span>Jeda antar gerakan</span><small>detik</small></div>
-                        <div class="time-selector" id="restSelector"></div>
-                    </div>
-                    <div class="field">
-                        <div class="field-label"><span>Suara</span></div>
-                        <div class="toggle-row">
-                            <button class="toggle active" id="voiceToggle" onclick="toggleVoice()" aria-pressed="true">
-                                <svg class="ic"><use id="voiceIcon" href="#i-volume"></use></svg>
-                                <span>Panduan suara</span>
-                                <span class="toggle-state" id="voiceState">Nyala</span>
-                            </button>
-                            <button class="toggle active" id="musicToggle" onclick="toggleMusic()" aria-pressed="true">
-                                <svg class="ic"><use id="musicIcon" href="#i-music"></use></svg>
-                                <span>Musik latar</span>
-                                <span class="toggle-state" id="musicState">Nyala</span>
-                            </button>
-                        </div>
-                    </div>
+            <section class="hero">
+                <p class="hero-kicker">Latihan perut, dipandu suara</p>
+                <div class="hero-num">
+                    <span id="heroSeconds">160</span>
+                    <span class="hero-unit">detik<br>menahan</span>
                 </div>
-                <div class="col">
-                    <div class="field">
-                        <div class="field-label"><span>Gerakan</span><small id="poseCountLabel">8 dipilih</small></div>
-                        <div class="pose-grid" id="poseGrid"></div>
-                    </div>
-                </div>
-            </div>
+                <div class="beam beam-hero" id="heroBeam" aria-hidden="true"></div>
+                <p class="hero-status" id="heroStatus"></p>
+            </section>
 
-            <footer class="start-foot">
-                <div class="total-time" id="totalTime">Total sekitar <strong>4 menit 28 detik</strong></div>
-                <div class="start-actions">
-                    <button class="btn btn-secondary hidden" id="installBtn" onclick="promptInstall()">
-                        <svg class="ic"><use href="#i-phone"></use></svg>
-                        <span>Pasang di HP</span>
+            <section class="section">
+                <div class="section-head"><h2>Pilih paket</h2></div>
+                <div class="presets" id="presets"></div>
+            </section>
+
+            <section class="section">
+                <div class="field">
+                    <div class="field-label"><span>Lama tiap gerakan</span><small>detik</small></div>
+                    <div class="time-selector" id="timeSelector"></div>
+                </div>
+                <div class="field">
+                    <div class="field-label"><span>Jeda antar gerakan</span><small>detik</small></div>
+                    <div class="time-selector rest" id="restSelector"></div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-head"><h2>Suara</h2></div>
+                <div class="toggle-row">
+                    <button class="toggle active" id="voiceToggle" onclick="toggleVoice()" aria-pressed="true">
+                        <svg class="ic"><use id="voiceIcon" href="#i-volume"></use></svg>
+                        <span>Panduan</span>
+                        <span class="toggle-state" id="voiceState">Nyala</span>
                     </button>
-                    <button class="btn btn-primary btn-start-main" id="btnStartMain" onclick="startCountdown()">
-                        <svg class="ic solid"><use href="#i-play"></use></svg>
-                        <span>Mulai latihan</span>
+                    <button class="toggle active" id="musicToggle" onclick="toggleMusic()" aria-pressed="true">
+                        <svg class="ic"><use id="musicIcon" href="#i-music"></use></svg>
+                        <span>Musik</span>
+                        <span class="toggle-state" id="musicState">Nyala</span>
                     </button>
                 </div>
+            </section>
+
+            <section class="section">
+                <div class="section-head"><h2>Gerakan</h2><small id="poseCountLabel">8 dipilih</small></div>
+                <div class="pose-grid" id="poseGrid"></div>
+            </section>
+
+            <section class="section">
+                <div class="section-head"><h2>Biar hasilnya benar</h2></div>
+                <div class="tips">
+                    <button class="tip-btn" onclick="openSheet('infoSheet')">
+                        <span>Sebelum mulai<small>Napas, lama tahan, seberapa sering, kapan berhenti</small></span>
+                        <svg class="ic"><use href="#i-chevron"></use></svg>
+                    </button>
+                </div>
+                <button class="btn btn-install hidden" id="installBtn" onclick="promptInstall()">
+                    <svg class="ic"><use href="#i-phone"></use></svg>
+                    <span>Pasang di HP</span>
+                </button>
                 <div class="install-hint hidden" id="iosHint">
                     Mau dipasang di layar utama? Ketuk tombol <svg class="ic"><use href="#i-share"></use></svg> <strong>Bagikan</strong> di Safari, lalu pilih <strong>Tambahkan ke Layar Utama</strong>.
                 </div>
+            </section>
+
+            <footer class="dock">
+                <div class="total-time" id="totalTime">Total sekitar <strong>4 menit 28 detik</strong></div>
+                <button class="btn btn-primary btn-start-main" id="btnStartMain" onclick="startCountdown()">
+                    <svg class="ic solid"><use href="#i-play"></use></svg>
+                    <span>Mulai</span>
+                </button>
             </footer>
         </div>
     </div>
 
     <!-- Hitung mundur -->
-    <div class="overlay translucent hidden" id="countdownOverlay">
+    <div class="overlay count-screen hidden" id="countdownOverlay">
+        <div class="count-label">Bersiap di posisi</div>
         <div class="countdown-big" id="countdownNumber">3</div>
-        <p style="font-size: 1.2rem;">Bersiap di posisi</p>
+        <div class="count-pose" id="countPose"></div>
+        <img id="countImg" src="gambar/1_high_plank.webp" alt="">
     </div>
 
     <!-- Selesai -->
     <div class="overlay hidden" id="finishOverlay">
         <div class="finish-content">
-            <h2>Latihan selesai</h2>
-            <p>Semua gerakan sudah dijalani. Minum dulu, lalu istirahat.</p>
+            <div>
+                <h2>Selesai</h2>
+                <p class="finish-lead">Semua gerakan sudah dijalani. Minum dulu, lalu istirahat.</p>
+            </div>
 
             <div class="stats">
                 <div class="stat-box">
@@ -1581,23 +634,72 @@
                 </div>
             </div>
 
+            <div class="streak-card">
+                <div class="streak-top"><span id="streakCount">Latihan pertama</span><span id="streakDays"></span></div>
+                <div class="week" id="weekRow"></div>
+            </div>
+
+            <div class="fact" id="factBox"></div>
+
             <div class="finish-actions">
                 <button class="btn btn-primary" onclick="resetWorkout(true)">
                     <svg class="ic"><use href="#i-repeat"></use></svg>
                     <span>Ulangi</span>
                 </button>
-                <button class="btn btn-secondary" onclick="resetWorkout(false)">
+                <button class="btn" onclick="resetWorkout(false)">
                     <span>Kembali ke pengaturan</span>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Modal teks panduan suara -->
-    <div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 id="settingsTitle"><svg class="ic"><use href="#i-gear"></use></svg> Teks panduan suara</h2>
+    <!-- Detail gerakan -->
+    <div class="sheet" id="poseSheet" role="dialog" aria-modal="true" aria-labelledby="poseSheetTitle">
+        <div class="sheet-box">
+            <div class="sheet-head">
+                <h2 id="poseSheetTitle">Gerakan</h2>
+                <button class="btn-icon" onclick="closeSheet('poseSheet')" aria-label="Tutup">
+                    <svg class="ic"><use href="#i-close"></use></svg>
+                </button>
+            </div>
+            <div id="poseSheetBody"></div>
+        </div>
+    </div>
+
+    <!-- Sebelum mulai -->
+    <div class="sheet" id="infoSheet" role="dialog" aria-modal="true" aria-labelledby="infoSheetTitle">
+        <div class="sheet-box">
+            <div class="sheet-head">
+                <h2 id="infoSheetTitle">Sebelum mulai</h2>
+                <button class="btn-icon" onclick="closeSheet('infoSheet')" aria-label="Tutup">
+                    <svg class="ic"><use href="#i-close"></use></svg>
+                </button>
+            </div>
+            <h3>Apa yang dilatih</h3>
+            <p>Plank mengerjakan seluruh otot inti sekaligus: perut, pinggang, punggung bawah, dan bokong. Otot-otot itu membantu menopang punggung saat mengangkat atau membungkuk. Plank tidak membakar lemak perut secara khusus.</p>
+            <h3>Napas</h3>
+            <p>Tetap bernapas pelan dan teratur. Menahan napas termasuk kesalahan umum, dan tekanan darah naik lebih tinggi kalau napas ditahan.</p>
+            <h3>Berapa lama</h3>
+            <p>Pemula cukup 10 sampai 30 detik per gerakan. Naikkan 5 sampai 10 detik tiap minggu. Di atas 2 menit, manfaat tambahannya terbatas.</p>
+            <h3>Seberapa sering</h3>
+            <p>Dua sampai empat kali seminggu sudah cukup. Tidak perlu tiap hari.</p>
+            <h3>Kapan berhenti</h3>
+            <ul>
+                <li>Pinggul sudah turun atau naik dan tidak bisa dikembalikan: ganti ke versi lebih mudah atau berhenti. Bentuk lebih penting daripada lama menahan.</li>
+                <li>Nyeri di punggung bawah, bahu, atau pergelangan tangan: hentikan gerakannya.</li>
+            </ul>
+            <h3>Konsultasi dulu</h3>
+            <p class="careful">Kalau tekanan darah tinggi, sedang hamil, atau pernah cedera punggung, bahu, atau pergelangan tangan, tanyakan ke tenaga kesehatan sebelum berlatih.</p>
+            <h3>Sumber</h3>
+            <p class="sources">Cleveland Clinic (&ldquo;Why You Should Start Doing Planks&rdquo;, 2021), Harvard Health (&ldquo;Straight talk on planking&rdquo;, 2019), NASM (Side Plank), Mayo Clinic Newsroom (latihan isometrik dan tekanan darah). Isyarat untuk gerakan telentang, beruang, dan perahu juga bersandar pada panduan pelatih yang umum dipakai.</p>
+        </div>
+    </div>
+
+    <!-- Teks panduan suara -->
+    <div class="sheet" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="sheet-box">
+            <div class="sheet-head">
+                <h2 id="settingsTitle">Teks panduan suara</h2>
                 <button class="btn-icon" onclick="closeSettings()" aria-label="Tutup">
                     <svg class="ic"><use href="#i-close"></use></svg>
                 </button>
@@ -1610,7 +712,7 @@
             <div id="settingsContent"></div>
 
             <div class="voice-test">
-                <strong>Suara</strong>
+                <h3 style="margin:18px 0 0">Suara</h3>
                 <div class="volume-control">
                     <span>Volume</span>
                     <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="1" aria-label="Volume suara panduan">
@@ -1624,11 +726,11 @@
             </div>
 
             <div class="modal-actions">
-                <button class="btn btn-secondary" onclick="testVoiceSettings()">
+                <button class="btn" onclick="testVoiceSettings()">
                     <svg class="ic"><use href="#i-volume"></use></svg>
                     <span>Coba suara</span>
                 </button>
-                <button class="btn btn-ghost" onclick="resetTtsTexts()">
+                <button class="btn" onclick="resetTtsTexts()">
                     <svg class="ic"><use href="#i-undo"></use></svg>
                     <span>Kembalikan teks bawaan</span>
                 </button>
@@ -1638,78 +740,155 @@
 
     <script>
         // ── Data gerakan ──
-        // name: nama yang tampil. alias: istilah Inggris yang lebih dikenal, ditampilkan dalam kurung.
+        // name: nama yang tampil. alias: istilah Inggris yang lebih dikenal.
         // tts: kalimat yang dibacakan di awal gerakan. Timer jalan setelah kalimat ini selesai.
+        // tint: warna layar selama gerakan itu; berganti tiap gerakan supaya perpindahan
+        //       terlihat dari jauh. color: warna ruas di balok.
+        // otot, isyarat, salah, mudah, berat, hati: isi lembar detail gerakan.
         const poses = [
             {
                 id: 'high',
                 name: 'Plank Tangan Lurus',
                 alias: 'High Plank',
-                color: '#E57373',
-                image: '1_high_plank.png',
-                tts: 'Plank tangan lurus. Telapak tangan di lantai, lengan lurus sejajar bahu. Badan satu garis dari kepala sampai tumit. Mulai.'
+                color: '#A9D8FF',
+                tint: '#A9D8FF',
+                image: '1_high_plank.webp',
+                tts: 'Plank tangan lurus. Telapak tangan di lantai, lengan lurus sejajar bahu. Badan satu garis dari kepala sampai tumit. Mulai.',
+                otot: ['Perut lurus', 'Perut samping', 'Perut dalam', 'Bokong', 'Paha belakang'],
+                isyarat: ['Telapak tangan tepat di bawah bahu', 'Kencangkan perut dan bokong', 'Badan lurus dari kepala sampai tumit, mata ke lantai'],
+                salah: ['Pinggul turun atau naik', 'Perut tidak dikencangkan'],
+                mudah: 'Lutut menyentuh lantai, atau tangan bertumpu di meja atau bangku.',
+                berat: 'Angkat satu kaki bergantian, atau goyangkan badan pelan maju-mundur.',
+                hati: 'Berhenti kalau pergelangan tangan, bahu, atau punggung bawah terasa nyeri.'
             },
             {
                 id: 'low',
                 name: 'Plank Siku',
                 alias: 'Low Plank',
-                color: '#64B5F6',
-                image: '2_low_plank.png',
-                tts: 'Plank siku. Siku tepat di bawah bahu, lengan bawah menempel lantai. Badan tetap lurus. Mulai.'
+                color: '#D6F36E',
+                tint: '#D6F36E',
+                image: '2_low_plank.webp',
+                tts: 'Plank siku. Siku tepat di bawah bahu, lengan bawah menempel lantai. Badan tetap lurus. Mulai.',
+                otot: ['Perut lurus', 'Perut samping', 'Perut dalam', 'Bokong', 'Bahu'],
+                isyarat: ['Siku tepat di bawah bahu', 'Dorong lantai dengan lengan bawah', 'Badan lurus, napas tetap jalan'],
+                salah: ['Siku di depan atau di belakang bahu', 'Pinggul turun atau naik'],
+                mudah: 'Lutut di lantai, atau berdiri miring bersandar ke meja.',
+                berat: 'Angkat satu kaki bergantian.',
+                hati: 'Lebih ramah untuk pergelangan tangan daripada plank tangan lurus.'
             },
             {
                 id: 'side_r',
                 name: 'Plank Samping Kanan',
                 alias: 'Side Plank',
-                color: '#81C784',
-                image: '3_side_plank_kanan.png',
-                tts: 'Plank samping kanan. Bertumpu di sisi kanan, angkat pinggul. Mulai.'
+                color: '#D4C4FF',
+                tint: '#D4C4FF',
+                image: '3_side_plank_kanan.webp',
+                tts: 'Plank samping kanan. Bertumpu di sisi kanan, angkat pinggul. Mulai.',
+                otot: ['Perut samping', 'Otot pinggang samping', 'Perut dalam', 'Pinggul samping', 'Bahu penyangga'],
+                isyarat: ['Kepala, badan, dan kaki satu garis', 'Siku tepat di bawah bahu', 'Tarik pusar ke dalam, lalu angkat pinggul'],
+                salah: ['Pinggul turun', 'Badan berputar ke depan atau ke belakang'],
+                mudah: 'Lutut bawah menyentuh lantai, atau kaki atas bersilang di depan.',
+                berat: 'Angkat kaki atas sedikit, atau bertumpu pada telapak tangan, bukan siku.',
+                hati: 'Beban menumpu di satu bahu. Berhenti kalau bahu nyeri.'
             },
             {
                 id: 'side_l',
                 name: 'Plank Samping Kiri',
                 alias: 'Side Plank',
-                color: '#FFD54F',
-                image: '4_side_plank_kiri.png',
-                tts: 'Plank samping kiri. Bertumpu di sisi kiri, angkat pinggul. Mulai.'
+                color: '#FFE066',
+                tint: '#FFE066',
+                image: '4_side_plank_kiri.webp',
+                tts: 'Plank samping kiri. Bertumpu di sisi kiri, angkat pinggul. Mulai.',
+                otot: ['Perut samping', 'Otot pinggang samping', 'Perut dalam', 'Pinggul samping', 'Bahu penyangga'],
+                isyarat: ['Kepala, badan, dan kaki satu garis', 'Siku tepat di bawah bahu', 'Tarik pusar ke dalam, lalu angkat pinggul'],
+                salah: ['Pinggul turun', 'Badan berputar ke depan atau ke belakang'],
+                mudah: 'Lutut bawah menyentuh lantai, atau kaki atas bersilang di depan.',
+                berat: 'Angkat kaki atas sedikit, atau bertumpu pada telapak tangan, bukan siku.',
+                hati: 'Beban menumpu di satu bahu. Berhenti kalau bahu nyeri.'
             },
             {
                 id: 'reverse_table',
                 name: 'Meja Terbalik',
                 alias: 'Reverse Table Top',
-                color: '#BA68C8',
-                image: '5_reverse_table_top.png',
-                tts: 'Meja terbalik. Menghadap ke atas, lutut ditekuk, tangan menopang dari belakang. Angkat panggul. Mulai.'
+                color: '#9FEBD0',
+                tint: '#9FEBD0',
+                image: '5_reverse_table_top.webp',
+                tts: 'Meja terbalik. Menghadap ke atas, lutut ditekuk, tangan menopang dari belakang. Angkat panggul. Mulai.',
+                otot: ['Bokong', 'Paha belakang', 'Punggung bawah', 'Bahu belakang', 'Perut'],
+                isyarat: ['Telapak di belakang, jari menghadap kaki', 'Dorong pinggul sampai paha sejajar badan', 'Dada terbuka, leher santai'],
+                salah: ['Pinggul turun', 'Bahu naik ke arah telinga'],
+                mudah: 'Tahan lebih singkat, atau tumpu pada siku dan lengan bawah.',
+                berat: 'Luruskan kaki jadi plank terbalik, atau angkat satu kaki.',
+                hati: 'Tangan, pergelangan, dan bahu menahan banyak beban. Hati-hati kalau pernah cedera di sana.'
             },
             {
                 id: 'reverse',
                 name: 'Plank Terbalik',
                 alias: 'Reverse Plank',
-                color: '#FFB74D',
-                image: '6_reverse_plank.png',
-                tts: 'Plank terbalik. Telentang, kaki lurus, tumit menekan lantai. Angkat panggul sampai badan lurus. Mulai.'
+                color: '#8FE3F2',
+                tint: '#8FE3F2',
+                image: '6_reverse_plank.webp',
+                tts: 'Plank terbalik. Telentang, kaki lurus, tumit menekan lantai. Angkat panggul sampai badan lurus. Mulai.',
+                otot: ['Bokong', 'Paha belakang', 'Punggung bawah', 'Bahu', 'Perut dalam'],
+                isyarat: ['Telapak di belakang pinggul, jari ke depan', 'Dorong pinggul sampai badan lurus', 'Dada terbuka, dagu netral'],
+                salah: ['Pinggul turun', 'Kepala jatuh ke belakang'],
+                mudah: 'Tekuk lutut jadi meja terbalik.',
+                berat: 'Angkat satu kaki bergantian.',
+                hati: 'Kalau pergelangan, siku, atau bahu nyeri, ganti ke meja terbalik atau lewati.'
             },
             {
                 id: 'bear',
                 name: 'Pose Beruang',
-                alias: 'Bear Pose',
-                color: '#4DB6AC',
-                image: '7_bear_pose.png',
-                tts: 'Pose beruang. Merangkak, lutut terangkat sedikit dari lantai. Tangan lurus di bawah bahu. Mulai.'
+                alias: 'Bear Plank',
+                color: '#FFC4DC',
+                tint: '#FFC4DC',
+                image: '7_bear_pose.webp',
+                tts: 'Pose beruang. Merangkak, lutut terangkat sedikit dari lantai. Tangan lurus di bawah bahu. Mulai.',
+                otot: ['Perut', 'Perut samping', 'Punggung bawah', 'Bahu', 'Paha depan'],
+                isyarat: ['Lutut melayang beberapa sentimeter dari lantai', 'Punggung rata, pinggul sejajar bahu', 'Dorong lantai dengan bahu, napas tetap jalan'],
+                salah: ['Pinggul terlalu tinggi', 'Pinggul turun dan punggung melengkung'],
+                mudah: 'Turunkan lutut ke lantai kapan pun perlu.',
+                berat: 'Angkat lutut sedikit lebih tinggi, atau angkat tangan dan kaki yang berseberangan.',
+                hati: 'Bahu dan pergelangan menahan beban. Berhenti kalau nyeri.'
             },
             {
                 id: 'boat',
                 name: 'Pose Perahu',
                 alias: 'Boat Pose',
-                color: '#F06292',
-                image: '8_boat_pose.png',
-                tts: 'Pose perahu. Duduk seimbang, kaki dan punggung terangkat membentuk huruf V. Tangan lurus ke depan. Mulai.'
+                color: '#FFD0A0',
+                tint: '#FFD0A0',
+                image: '8_boat_pose.webp',
+                tts: 'Pose perahu. Duduk seimbang, kaki dan punggung terangkat membentuk huruf V. Tangan lurus ke depan. Mulai.',
+                otot: ['Perut', 'Pangkal paha depan', 'Punggung'],
+                isyarat: ['Dada terbuka, punggung panjang', 'Duduk di tulang duduk, bukan tulang ekor', 'Badan dan kaki membentuk huruf V'],
+                salah: ['Punggung membulat', 'Menahan napas'],
+                mudah: 'Tekuk lutut, atau pegang belakang paha.',
+                berat: 'Turunkan kaki dan badan sedikit tanpa menyentuh lantai.',
+                hati: 'Kalau punggung bawah membulat atau nyeri, tekuk lutut atau berhenti. Sedang hamil: tanyakan tenaga kesehatan dulu.'
             }
         ];
+        const REST_TINT = '#FFFFFF';
+        const PAPER = '#F4F5F7';
         const DEFAULT_TTS = Object.fromEntries(poses.map(p => [p.id, p.tts]));
         // Kunci penyimpanan teks panduan. Versi 2 karena kalimat bawaan
         // berubah ke nama Indonesia; teks lama yang tersimpan tidak dipakai lagi.
         const TTS_KEY = 'plank_tts_v2_';
+        const LOG_KEY = 'plank_log_v1';
+        const CUE_EVERY = 6; // detik antar isyarat
+
+        // Paket: lama tiap gerakan, jeda.
+        const PRESETS = [
+            { name: 'Pemula', pose: 20, rest: 15 },
+            { name: 'Biasa', pose: 30, rest: 10 },
+            { name: 'Kuat', pose: 45, rest: 10 }
+        ];
+
+        const FACTS = [
+            'Rekor dunia plank pria: 9 jam 38 menit 47 detik, oleh Josef Šálek (Ceko) pada 20 Mei 2023 (Guinness World Records).',
+            'Harvard Health menyebut sekitar 2 menit per tahan sudah cukup. Lebih lama dari itu, manfaat tambahannya terbatas.',
+            'Menahan napas saat plank itu keliru. Napas pelan dan teratur justru membantu otot inti tetap bekerja.',
+            'Bentuk lebih penting daripada durasi. Lima belas detik dengan badan lurus lebih berguna daripada satu menit dengan pinggul turun.'
+        ];
 
         // ── State ──
         let currentPoseIndex = -1;
@@ -1734,6 +913,7 @@
         let restDuration = 15;
         let enabledPoseIds = poses.map(p => p.id);
         let workoutPoses = [];
+        let lastCue = -1;
 
         // ── Musik latar ──
         // Elemen audio baru dibuat saat benar-benar dibutuhkan, supaya berkas
@@ -1757,32 +937,42 @@
         }
 
         // ── Elemen ──
-        const progressCircle = document.getElementById('progressCircle');
+        const appEl = document.getElementById('app');
+        const artEl = document.getElementById('art');
+        const themeMeta = document.getElementById('themeMeta');
         const timerDisplay = document.getElementById('timerDisplay');
         const phaseLabel = document.getElementById('phaseLabel');
         const currentPoseName = document.getElementById('currentPoseName');
         const currentPoseAlias = document.getElementById('currentPoseAlias');
         const nextPoseName = document.getElementById('nextPoseName');
-        const nextPoseAlias = document.getElementById('nextPoseAlias');
-        const currentPoseBox = document.getElementById('currentPoseBox');
+        const nextBox = document.getElementById('nextBox');
+        const nextPoseThumb = document.getElementById('nextPoseThumb');
+        const cueBox = document.getElementById('cueBox');
+        const cueText = document.getElementById('cueText');
         const poseVisualImg = document.getElementById('poseVisualImg');
         const restVisual = document.getElementById('restVisual');
         const btnPause = document.getElementById('btnPause');
         const btnPauseLabel = document.getElementById('btnPauseLabel');
         const progressStrip = document.getElementById('progressStrip');
 
-        function displayName(pose) {
-            return pose.alias ? `${pose.name} (${pose.alias})` : pose.name;
-        }
-
         function enabledPoses() {
             return poses.filter(p => enabledPoseIds.includes(p.id));
+        }
+
+        function setTint(color) {
+            document.documentElement.style.setProperty('--tint', color);
+            themeMeta.setAttribute('content', color);
+        }
+
+        function buzz(pattern) {
+            if (navigator.vibrate) { try { navigator.vibrate(pattern); } catch (e) { /* tidak didukung */ } }
         }
 
         // ── Inisialisasi ──
         function init() {
             loadAppSettings();
             loadTtsTexts();
+            renderPresets();
             renderTimeSelector();
             renderRestSelector();
             renderProgressStrip();
@@ -1792,8 +982,11 @@
             showIdlePose();
             updateTotalTime();
 
-            document.getElementById('settingsModal').addEventListener('click', (e) => {
-                if (e.target.id === 'settingsModal') closeSettings();
+            ['settingsModal', 'poseSheet', 'infoSheet'].forEach(id => {
+                document.getElementById(id).addEventListener('click', (e) => {
+                    if (e.target.id !== id) return;
+                    if (id === 'settingsModal') closeSettings(); else closeSheet(id);
+                });
             });
 
             document.getElementById('volumeSlider').addEventListener('input', (e) => {
@@ -1874,14 +1067,28 @@
             btn.setAttribute('aria-pressed', on ? 'true' : 'false');
         }
 
+        // Balok delapan ruas. Di layar latihan terisi hitam seiring waktu;
+        // di layar awal berwarna, dan ruas gerakan yang tidak dipilih berongga.
         function renderProgressStrip() {
             progressStrip.innerHTML = '';
             enabledPoses().forEach((pose, index) => {
-                const div = document.createElement('div');
-                div.className = 'progress-item';
-                div.style.color = pose.color;
-                div.id = `progress-${index}`;
-                progressStrip.appendChild(div);
+                const seg = document.createElement('div');
+                seg.className = 'seg';
+                seg.id = `progress-${index}`;
+                seg.appendChild(document.createElement('i'));
+                progressStrip.appendChild(seg);
+            });
+            renderHeroBeam();
+        }
+
+        function renderHeroBeam() {
+            const beam = document.getElementById('heroBeam');
+            beam.innerHTML = '';
+            poses.forEach(pose => {
+                const seg = document.createElement('div');
+                seg.className = 'seg' + (enabledPoseIds.includes(pose.id) ? '' : ' off');
+                seg.style.setProperty('--c', pose.color);
+                beam.appendChild(seg);
             });
         }
 
@@ -1890,32 +1097,61 @@
             grid.innerHTML = '';
             poses.forEach((pose, index) => {
                 const isChecked = enabledPoseIds.includes(pose.id);
-                const label = document.createElement('label');
-                label.className = 'pose-mini' + (isChecked ? '' : ' disabled');
-                label.style.borderColor = pose.color;
-                label.innerHTML = `
-                    <input type="checkbox" class="pose-check" ${isChecked ? 'checked' : ''} data-id="${pose.id}">
-                    <span class="pose-mini-text">
-                        <span class="pose-mini-name">${index + 1}. ${pose.name}</span>
-                        <span class="pose-mini-alias">${pose.alias}</span>
-                    </span>
+                const card = document.createElement('div');
+                card.className = 'pose-card' + (isChecked ? '' : ' disabled');
+                card.style.setProperty('--c', pose.color);
+                card.innerHTML = `
+                    <button class="pc-main" aria-pressed="${isChecked}" aria-label="${pose.name}, pilih atau batalkan">
+                        <span class="pc-art"><img src="gambar/kecil/${pose.image}" alt="" width="360" loading="lazy" decoding="async"></span>
+                        <span class="pc-text">
+                            <span class="pc-name">${pose.name}</span>
+                            <span class="pc-alias">${pose.alias}</span>
+                        </span>
+                    </button>
+                    <span class="pc-num">${index + 1}</span>
+                    <button class="pc-info" aria-label="Detail ${pose.name}"><svg class="ic"><use href="#i-info"></use></svg></button>
                 `;
-                label.querySelector('.pose-check').addEventListener('change', (e) => {
-                    if (e.target.checked) {
-                        if (!enabledPoseIds.includes(pose.id)) enabledPoseIds.push(pose.id);
-                        label.classList.remove('disabled');
-                    } else {
-                        enabledPoseIds = enabledPoseIds.filter(id => id !== pose.id);
-                        label.classList.add('disabled');
-                    }
+                const main = card.querySelector('.pc-main');
+                main.addEventListener('click', () => {
+                    const on = !enabledPoseIds.includes(pose.id);
+                    if (on) enabledPoseIds.push(pose.id);
+                    else enabledPoseIds = enabledPoseIds.filter(id => id !== pose.id);
                     enabledPoseIds = poses.map(p => p.id).filter(id => enabledPoseIds.includes(id));
+                    card.classList.toggle('disabled', !on);
+                    main.setAttribute('aria-pressed', on);
                     renderProgressStrip();
                     updateTotalTime();
                     showIdlePose();
                     saveAppSettings();
                 });
-                grid.appendChild(label);
+                card.querySelector('.pc-info').addEventListener('click', () => openPoseDetail(pose.id));
+                grid.appendChild(card);
             });
+        }
+
+        function renderPresets() {
+            const box = document.getElementById('presets');
+            box.innerHTML = '';
+            PRESETS.forEach(pr => {
+                const btn = document.createElement('button');
+                btn.className = 'preset' + (pr.pose === poseDuration && pr.rest === restDuration ? ' active' : '');
+                btn.innerHTML = `${pr.name}<small>${pr.pose} detik, jeda ${pr.rest}</small>`;
+                btn.onclick = () => {
+                    poseDuration = pr.pose;
+                    restDuration = pr.rest;
+                    refreshTimeChoices();
+                    saveAppSettings();
+                };
+                box.appendChild(btn);
+            });
+        }
+
+        function refreshTimeChoices() {
+            renderPresets();
+            renderTimeSelector();
+            renderRestSelector();
+            timerDisplay.textContent = poseDuration;
+            updateTotalTime();
         }
 
         function renderTimeSelector() {
@@ -1930,10 +1166,7 @@
                 btn.setAttribute('aria-label', sec + ' detik');
                 btn.onclick = () => {
                     poseDuration = sec;
-                    container.querySelectorAll('.time-btn').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    timerDisplay.textContent = poseDuration;
-                    updateTotalTime();
+                    refreshTimeChoices();
                     saveAppSettings();
                 };
                 container.appendChild(btn);
@@ -1952,9 +1185,7 @@
                 btn.setAttribute('aria-label', sec + ' detik');
                 btn.onclick = () => {
                     restDuration = sec;
-                    container.querySelectorAll('.time-btn').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    updateTotalTime();
+                    refreshTimeChoices();
                     saveAppSettings();
                 };
                 container.appendChild(btn);
@@ -1975,16 +1206,88 @@
             const countLabel = document.getElementById('poseCountLabel');
             const btn = document.getElementById('btnStartMain');
             countLabel.textContent = n === poses.length ? 'semua dipilih' : `${n} dipilih`;
+            document.getElementById('heroSeconds').textContent = n * poseDuration;
+            renderHeroStatus();
             if (n === 0) {
-                el.innerHTML = 'Pilih minimal satu gerakan';
+                el.innerHTML = 'Pilih minimal<strong>satu gerakan</strong>';
                 btn.disabled = true;
-                btn.style.opacity = '0.5';
                 return;
             }
             btn.disabled = false;
-            btn.style.opacity = '';
             const total = n * poseDuration + Math.max(0, n - 1) * restDuration + 3;
-            el.innerHTML = `Total sekitar <strong>${formatDuration(total)}</strong>`;
+            el.innerHTML = `Total sekitar<strong>${formatDuration(total)}</strong>`;
+        }
+
+        // ── Riwayat latihan (tersimpan di perangkat ini) ──
+        function loadLog() {
+            try {
+                const data = JSON.parse(localStorage.getItem(LOG_KEY));
+                return Array.isArray(data) ? data : [];
+            } catch (e) { return []; }
+        }
+
+        function dayKey(date) {
+            const d = date || new Date();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${d.getFullYear()}-${m}-${day}`;
+        }
+
+        function daysAgo(n) {
+            const d = new Date();
+            d.setDate(d.getDate() - n);
+            return d;
+        }
+
+        function recordWorkout(seconds) {
+            const log = loadLog();
+            log.push({ d: dayKey(), s: seconds });
+            try { localStorage.setItem(LOG_KEY, JSON.stringify(log.slice(-400))); } catch (e) { /* penyimpanan penuh */ }
+        }
+
+        // Hari beruntun: dihitung mundur dari hari ini; kalau hari ini belum, mulai dari kemarin.
+        function streakDays(log) {
+            const days = new Set(log.map(x => x.d));
+            let n = days.has(dayKey()) ? 0 : 1;
+            let count = 0;
+            while (days.has(dayKey(daysAgo(n)))) { count++; n++; }
+            return count;
+        }
+
+        function renderHeroStatus() {
+            const el = document.getElementById('heroStatus');
+            const log = loadLog();
+            if (log.length === 0) {
+                el.innerHTML = 'Belum ada riwayat di perangkat ini. Latihan pertama dimulai dari tombol di bawah.';
+                return;
+            }
+            const last = log[log.length - 1].d;
+            let when = 'hari ini';
+            for (let i = 0; i < 400; i++) { if (dayKey(daysAgo(i)) === last) { when = i === 0 ? 'hari ini' : i === 1 ? 'kemarin' : i + ' hari lalu'; break; } }
+            const streak = streakDays(log);
+            el.innerHTML = `Terakhir latihan <b>${when}</b>. Beruntun <b>${streak} hari</b>. Total <b>${log.length}</b> kali.`;
+        }
+
+        function renderFinishHistory() {
+            const log = loadLog();
+            const streak = streakDays(log);
+            document.getElementById('streakCount').textContent = `Latihan ke-${log.length}`;
+            document.getElementById('streakDays').textContent = streak > 1 ? `${streak} hari beruntun` : '';
+            const done = new Set(log.map(x => x.d));
+            const labels = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+            const now = new Date();
+            const offsetToMonday = (now.getDay() + 6) % 7;
+            const row = document.getElementById('weekRow');
+            row.innerHTML = '';
+            labels.forEach((lab, i) => {
+                const day = daysAgo(offsetToMonday - i);
+                const cell = document.createElement('div');
+                if (done.has(dayKey(day))) cell.classList.add('on');
+                if (i === offsetToMonday) cell.classList.add('today');
+                cell.innerHTML = `<i></i><span>${lab}</span>`;
+                row.appendChild(cell);
+            });
+            document.getElementById('factBox').innerHTML = '<b>Tahukah kamu?</b> ' + FACTS[log.length % FACTS.length];
         }
 
         function toggleVoice() {
@@ -2007,6 +1310,33 @@
                 bgmAudio.pause();
             }
             saveAppSettings();
+        }
+
+        // ── Lembar bawah ──
+        function openSheet(id) { document.getElementById(id).classList.add('active'); }
+        function closeSheet(id) { document.getElementById(id).classList.remove('active'); }
+
+        function openPoseDetail(id) {
+            const p = poses.find(x => x.id === id);
+            const idx = poses.indexOf(p) + 1;
+            document.getElementById('poseSheetTitle').innerHTML = `${idx}. ${p.name} <small style="font-weight:700;color:var(--mute)">${p.alias}</small>`;
+            document.getElementById('poseSheetBody').innerHTML = `
+                <div class="sheet-art" style="background:${p.tint}"><img src="gambar/${p.image}" alt="Ilustrasi ${p.name}"></div>
+                <h3>Otot yang bekerja</h3>
+                <ul class="chips">${p.otot.map(o => `<li>${o}</li>`).join('')}</ul>
+                <h3>Isyarat bentuk</h3>
+                <ol>${p.isyarat.map(o => `<li>${o}</li>`).join('')}</ol>
+                <h3>Kesalahan umum</h3>
+                <ul>${p.salah.map(o => `<li>${o}</li>`).join('')}</ul>
+                <div class="two" style="margin-top:22px">
+                    <div><h3>Lebih mudah</h3><p>${p.mudah}</p></div>
+                    <div><h3>Lebih berat</h3><p>${p.berat}</p></div>
+                </div>
+                <h3>Hati-hati</h3>
+                <p class="careful">${p.hati}</p>
+            `;
+            openSheet('poseSheet');
+            document.getElementById('poseSheet').querySelector('.sheet-box').scrollTop = 0;
         }
 
         // ── Suara panduan ──
@@ -2070,6 +1400,10 @@
         }
 
         // ── Alur latihan ──
+        function preloadImages() {
+            poses.forEach(p => { const i = new Image(); i.src = 'gambar/' + p.image; });
+        }
+
         function startCountdown() {
             if (enabledPoseIds.length === 0) return;
 
@@ -2079,11 +1413,17 @@
                 bgm.play().catch(err => console.log('Musik tidak bisa diputar', err));
             }
 
+            preloadImages();
             workoutPoses = enabledPoses();
             renderProgressStrip();
+            appEl.dataset.fase = 'tahan';
             updatePoseDisplay(workoutPoses[0], workoutPoses[1] || null);
             timerDisplay.textContent = poseDuration;
-            progressCircle.style.strokeDashoffset = 0;
+
+            const first = workoutPoses[0];
+            document.getElementById('countPose').textContent = first.name;
+            document.getElementById('countImg').src = 'gambar/' + first.image;
+            setTint(first.tint);
 
             document.getElementById('startOverlay').classList.add('hidden');
             document.getElementById('countdownOverlay').classList.remove('hidden');
@@ -2092,6 +1432,7 @@
             const countEl = document.getElementById('countdownNumber');
             countEl.textContent = count;
             speak(`${count}`, true);
+            buzz(30);
 
             clearInterval(countInterval);
             countInterval = setInterval(() => {
@@ -2099,6 +1440,7 @@
                 if (count > 0) {
                     countEl.textContent = count;
                     speak(`${count}`, true);
+                    buzz(30);
                 } else {
                     clearInterval(countInterval);
                     document.getElementById('countdownOverlay').classList.add('hidden');
@@ -2138,19 +1480,33 @@
             startPose(0);
         }
 
+        // Isi balok ruas yang sedang jalan (0 sampai 1). reset=true: tanpa animasi.
+        function setFill(index, frac, reset) {
+            const seg = document.getElementById(`progress-${index}`);
+            if (!seg) return;
+            const fill = seg.firstElementChild;
+            if (reset) fill.style.transition = 'none';
+            fill.style.transform = `scaleX(${frac})`;
+            if (reset) { void fill.offsetWidth; fill.style.transition = ''; }
+        }
+
         function startPose(index) {
             currentPoseIndex = index;
             const pose = workoutPoses[index];
             timeLeft = poseDuration;
             totalTime = poseDuration;
             isResting = false;
+            appEl.dataset.fase = 'tahan';
+            setTint(pose.tint);
 
             updatePoseDisplay(pose, workoutPoses[index + 1] || null);
             updateProgress(index);
             timerDisplay.textContent = timeLeft;
-            progressCircle.style.strokeDashoffset = 0;
-            progressCircle.style.stroke = pose.color;
+            setFill(index, 0, true);
             phaseLabel.textContent = `Gerakan ${index + 1} dari ${workoutPoses.length}`;
+            showCue(pose.isyarat[0]);
+            lastCue = 0;
+            buzz(120);
 
             // Timer baru jalan setelah kalimat panduannya selesai dibacakan.
             announcePoseStart(index, () => {
@@ -2162,16 +1518,21 @@
             isResting = true;
             timeLeft = restDuration;
             totalTime = restDuration;
+            const next = workoutPoses[currentPoseIndex + 1];
 
+            appEl.dataset.fase = 'jeda';
+            setTint(REST_TINT);
             phaseLabel.textContent = 'Jeda, atur napas';
             timerDisplay.textContent = restDuration;
-            progressCircle.style.strokeDashoffset = 0;
-            progressCircle.style.stroke = 'var(--color-rest)';
 
-            currentPoseName.textContent = 'Jeda';
-            currentPoseAlias.textContent = 'Atur napas';
-            currentPoseBox.style.borderLeftColor = 'var(--color-rest)';
+            // Selama jeda tampilkan gerakan berikutnya, supaya sempat membaca dan bersiap.
+            currentPoseName.textContent = next.name;
+            currentPoseAlias.textContent = 'Berikutnya, ' + next.alias;
+            swapArt(next.image);
             restVisual.classList.remove('hidden');
+            nextBox.classList.add('hidden');
+            showCue('Siap: ' + next.isyarat[0]);
+            buzz([60, 60, 60]);
 
             speak('Istirahat sebentar, atur napas.', true);
 
@@ -2192,6 +1553,7 @@
 
         function startTimer() {
             clearInterval(timerInterval);
+            if (!isResting) setFill(currentPoseIndex, 0, true);
             timerInterval = setInterval(() => {
                 if (isPaused) return;
                 timeLeft--;
@@ -2201,33 +1563,58 @@
                     handlePhaseEnd();
                 }
             }, 1000);
+            // Isi ruas berjalan dari awal sampai akhir selama timer hidup.
+            if (!isResting) requestAnimationFrame(() => setFill(currentPoseIndex, 1 / totalTime, false));
         }
 
         function updateTimerDisplay() {
             timerDisplay.textContent = timeLeft;
-            const circumference = 2 * Math.PI * 45;
-            const offset = circumference - (timeLeft / totalTime) * circumference;
-            progressCircle.style.strokeDashoffset = offset;
+            timerDisplay.classList.remove('tick');
+            void timerDisplay.offsetWidth;
+            timerDisplay.classList.add('tick');
+
+            if (!isResting) {
+                setFill(currentPoseIndex, (totalTime - timeLeft + 1) / totalTime, false);
+                const elapsed = totalTime - timeLeft;
+                const cues = workoutPoses[currentPoseIndex].isyarat;
+                const idx = Math.floor(elapsed / CUE_EVERY) % cues.length;
+                if (idx !== lastCue) { lastCue = idx; showCue(cues[idx]); }
+            }
 
             if (timeLeft <= 5 && timeLeft > 1) {
                 playBeep();
             } else if (timeLeft === 1) {
                 playRelieve();
             }
+            if (timeLeft <= 3 && timeLeft >= 1) buzz(30);
+        }
+
+        function showCue(text) {
+            cueBox.classList.add('swap');
+            setTimeout(() => { cueText.textContent = text; cueBox.classList.remove('swap'); }, 180);
+        }
+
+        // Ganti gambar dengan gerakan masuk dari kanan, tanda bahwa gerakannya berganti.
+        function swapArt(file) {
+            poseVisualImg.src = 'gambar/' + file;
+            artEl.classList.remove('enter');
+            void artEl.offsetWidth;
+            artEl.classList.add('enter');
         }
 
         function updatePoseDisplay(pose, next) {
             currentPoseName.textContent = pose.name;
             currentPoseAlias.textContent = pose.alias || '';
-            currentPoseBox.style.borderLeftColor = pose.color;
-            if (pose.image) poseVisualImg.src = pose.image;
+            swapArt(pose.image);
             restVisual.classList.add('hidden');
+            nextBox.classList.remove('hidden');
             if (next) {
                 nextPoseName.textContent = next.name;
-                nextPoseAlias.textContent = next.alias || '';
+                nextPoseThumb.src = 'gambar/kecil/' + next.image;
+                nextPoseThumb.classList.remove('hidden');
             } else {
-                nextPoseName.textContent = 'Selesai';
-                nextPoseAlias.textContent = 'Gerakan terakhir';
+                nextPoseName.textContent = 'Selesai, ini gerakan terakhir';
+                nextPoseThumb.classList.add('hidden');
             }
         }
 
@@ -2236,7 +1623,7 @@
             const list = enabledPoses();
             if (list.length === 0) return;
             updatePoseDisplay(list[0], list[1] || null);
-            currentPoseBox.style.borderLeftColor = list[0].color;
+            showCue(list[0].isyarat[0]);
         }
 
         // ── Bunyi pendek dari Web Audio (tanpa berkas) ──
@@ -2294,17 +1681,15 @@
         function updateProgress(index) {
             for (let i = 0; i < index; i++) {
                 const el = document.getElementById(`progress-${i}`);
-                if (el) { el.classList.remove('active'); el.classList.add('completed'); }
+                if (el) el.classList.add('done');
             }
             const current = document.getElementById(`progress-${index}`);
-            if (current) {
-                current.classList.add('active');
-                current.classList.remove('completed');
-            }
+            if (current) current.classList.remove('done');
         }
 
         function handlePhaseEnd() {
             if (!isResting) {
+                setFill(currentPoseIndex, 1, false);
                 if (currentPoseIndex < workoutPoses.length - 1) {
                     startRest();
                 } else {
@@ -2354,11 +1739,16 @@
             const mins = Math.floor(totalSeconds / 60);
             const secs = totalSeconds % 60;
 
+            recordWorkout(activeSeconds);
+            renderFinishHistory();
+
             document.getElementById('finishPoseCount').textContent = workoutPoses.length;
             document.getElementById('totalTimeStat').textContent = mins + ':' + (secs < 10 ? '0' + secs : secs);
             document.getElementById('activeTimeStat').textContent = activeSeconds;
 
+            setTint(PAPER);
             document.getElementById('finishOverlay').classList.remove('hidden');
+            buzz([100, 80, 100, 80, 200]);
             speak('Selesai. Semua gerakan sudah dijalani. Minum dulu, lalu istirahat.', true);
         }
 
@@ -2381,12 +1771,13 @@
             setPauseLabel();
 
             timerDisplay.textContent = poseDuration;
-            progressCircle.style.strokeDashoffset = 0;
-            progressCircle.style.stroke = '';
             currentPoseIndex = -1;
             phaseLabel.textContent = 'Persiapan';
+            appEl.dataset.fase = 'tahan';
+            setTint(PAPER);
             renderProgressStrip();
             showIdlePose();
+            renderHeroStatus();
 
             if (ulangi) {
                 startCountdown();
@@ -2397,18 +1788,16 @@
 
         // ── Teks panduan suara ──
         function openSettings() {
-            const modal = document.getElementById('settingsModal');
             const content = document.getElementById('settingsContent');
 
             content.innerHTML = '';
             poses.forEach((pose, index) => {
                 const group = document.createElement('div');
                 group.className = 'tts-group';
-                group.style.borderLeftColor = pose.color;
                 group.innerHTML = `
-                    <h3 style="color: ${pose.color};">${index + 1}. ${pose.name} <small>(${pose.alias})</small></h3>
+                    <h3>${index + 1}. ${pose.name} <small>(${pose.alias})</small></h3>
                     <textarea id="tts-${pose.id}" aria-label="Teks panduan ${pose.name}"></textarea>
-                    <button class="btn btn-secondary" onclick="testPoseTTS('${pose.id}')">
+                    <button class="btn" onclick="testPoseTTS('${pose.id}')">
                         <svg class="ic"><use href="#i-volume"></use></svg>
                         <span>Coba dengarkan</span>
                     </button>
@@ -2417,7 +1806,7 @@
                 content.appendChild(group);
             });
 
-            modal.classList.add('active');
+            openSheet('settingsModal');
             // Tinggi kotak teks mengikuti isinya supaya kalimatnya terbaca utuh.
             content.querySelectorAll('textarea').forEach(t => {
                 t.style.height = 'auto';
@@ -2487,7 +1876,11 @@
                 e.preventDefault();
                 togglePause();
             }
-            if (e.key === 'Escape') closeSettings();
+            if (e.key === 'Escape') {
+                closeSettings();
+                closeSheet('poseSheet');
+                closeSheet('infoSheet');
+            }
         });
 
         // ── Pasang di HP ──

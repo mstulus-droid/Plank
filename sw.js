@@ -4,22 +4,31 @@
    begitu deploy), gambar dan ikon dari cache dulu. Musik latar TIDAK di-cache
    di sini; ukurannya besar dan cache browser biasa sudah cukup.
    Naikkan VERSI setiap kali daftar berkas di bawah berubah. */
-const VERSI = 'plank-2026-09-05';
+const VERSI = 'plank-2026-12-03';
 const BERKAS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './favicon.svg',
+  './archivo.woff2',
   './icon-192.png',
   './icon-512.png',
-  './1_high_plank.png',
-  './2_low_plank.png',
-  './3_side_plank_kanan.png',
-  './4_side_plank_kiri.png',
-  './5_reverse_table_top.png',
-  './6_reverse_plank.png',
-  './7_bear_pose.png',
-  './8_boat_pose.png'
+  './gambar/1_high_plank.webp',
+  './gambar/2_low_plank.webp',
+  './gambar/3_side_plank_kanan.webp',
+  './gambar/4_side_plank_kiri.webp',
+  './gambar/5_reverse_table_top.webp',
+  './gambar/6_reverse_plank.webp',
+  './gambar/7_bear_pose.webp',
+  './gambar/8_boat_pose.webp',
+  './gambar/kecil/1_high_plank.webp',
+  './gambar/kecil/2_low_plank.webp',
+  './gambar/kecil/3_side_plank_kanan.webp',
+  './gambar/kecil/4_side_plank_kiri.webp',
+  './gambar/kecil/5_reverse_table_top.webp',
+  './gambar/kecil/6_reverse_plank.webp',
+  './gambar/kecil/7_bear_pose.webp',
+  './gambar/kecil/8_boat_pose.webp'
 ];
 
 self.addEventListener('install', (e) => {
