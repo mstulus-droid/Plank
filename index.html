@@ -116,8 +116,15 @@
         .app .top { grid-area: top; display: grid; gap: 10px; }
         .step {
             font-size: .95rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
-            font-stretch: 100%; display: flex; justify-content: space-between;
+            font-stretch: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px;
         }
+        .voice-live {
+            display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px;
+            border: var(--line); border-radius: 12px; background: #D6F36E;
+            font-size: .95rem; font-weight: 800; letter-spacing: 0; text-transform: none;
+        }
+        .voice-live[aria-pressed="false"] { background: var(--white); color: var(--mute); }
+        .voice-live:active { transform: scale(.96); }
         .timer {
             grid-area: timer; text-align: center;
             font-size: clamp(120px, min(54vw, 31dvh), 340px);
@@ -191,6 +198,25 @@
             .cue { min-height: 0; }
             .controls { padding-bottom: max(14px, var(--safe-b)); }
             .controls .btn { min-height: 56px; }
+        }
+
+        @media (orientation: landscape) and (max-height: 520px) {
+            .app { padding-top: calc(var(--safe-t) + 8px); gap: 4px; }
+            .step { font-size: .8rem; }
+            .voice-live { min-height: 44px; padding: 0 12px; }
+            .seg { height: 12px; }
+            .timer { font-size: clamp(70px, min(20vw, 30dvh), 200px); line-height: .8; padding-top: 0; }
+            .info { gap: 6px; padding-top: 0; }
+            .pose-name { font-size: clamp(20px, 6.2dvh, 30px); }
+            .pose-alias { display: none; }
+            .cue { min-height: 0; padding: 6px 10px; font-size: .95rem; gap: 8px; }
+            .cue .ic { width: 1.2em; height: 1.2em; }
+            .next { min-height: 0; font-size: .8rem; gap: 8px; }
+            .next img { width: 40px; height: 28px; }
+            .next b { font-size: .9rem; }
+            .controls { padding: 4px 0 max(8px, var(--safe-b)); gap: 8px; }
+            .controls .btn { min-height: 48px; font-size: 1.05rem; }
+            .app[data-fase="jeda"] .art { padding-top: 40px; }
         }
 
         /* ═══ Lapisan layar ═══ */
@@ -477,7 +503,13 @@
     <!-- Layar latihan -->
     <main class="app" id="app" data-fase="tahan">
         <header class="top">
-            <div class="step"><span id="phaseLabel">Persiapan</span></div>
+            <div class="step">
+                <span id="phaseLabel">Persiapan</span>
+                <button class="voice-live" id="liveVoice" onclick="toggleVoice()" aria-pressed="true" aria-label="Panduan suara">
+                    <svg class="ic"><use id="liveVoiceIcon" href="#i-volume"></use></svg>
+                    <span id="liveVoiceText">Suara</span>
+                </button>
+            </div>
             <div class="beam" id="progressStrip" aria-hidden="true"></div>
         </header>
 
@@ -1065,6 +1097,12 @@
             btn.classList.toggle('active', on);
             btn.classList.toggle('inactive', !on);
             btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            if (which === 'voice') {
+                const live = document.getElementById('liveVoice');
+                document.getElementById('liveVoiceIcon').setAttribute('href', on ? '#i-volume' : '#i-volume-off');
+                document.getElementById('liveVoiceText').textContent = on ? 'Suara nyala' : 'Suara mati';
+                live.setAttribute('aria-pressed', on ? 'true' : 'false');
+            }
         }
 
         // Balok delapan ruas. Di layar latihan terisi hitam seiring waktu;
