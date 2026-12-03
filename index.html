@@ -556,7 +556,7 @@
         <div class="start-content">
             <header class="start-head">
                 <div class="wordmark">Plank</div>
-                <button class="btn-icon" onclick="openSettings()" title="Teks panduan suara" aria-label="Teks panduan suara">
+                <button class="btn-icon" onclick="openSettings()" title="Suara panduan" aria-label="Suara panduan">
                     <svg class="ic"><use href="#i-gear"></use></svg>
                 </button>
             </header>
@@ -731,17 +731,15 @@
     <div class="sheet" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
         <div class="sheet-box">
             <div class="sheet-head">
-                <h2 id="settingsTitle">Teks panduan suara</h2>
+                <h2 id="settingsTitle">Suara panduan</h2>
                 <button class="btn-icon" onclick="closeSettings()" aria-label="Tutup">
                     <svg class="ic"><use href="#i-close"></use></svg>
                 </button>
             </div>
 
             <div class="modal-tip">
-                Ubah kalimat yang dibacakan di awal tiap gerakan. Timer baru berjalan setelah kalimatnya selesai dibacakan, jadi akhiri dengan kata <strong>Mulai</strong>. Selama kalimatnya belum diubah, yang membacakan adalah suara Safira. Kalimat yang kamu ubah dibacakan suara bawaan HP. Perubahan tersimpan otomatis saat jendela ini ditutup.
+                Panduan suara Safira di awal tiap gerakan: &ldquo;Gerakan ke satu. Siap. Satu. Dua. Tiga.&rdquo; Timer baru jalan setelah kalimatnya selesai. Perubahan volume dan kecepatan tersimpan otomatis saat jendela ini ditutup.
             </div>
-
-            <div id="settingsContent"></div>
 
             <div class="voice-test">
                 <h3 style="margin:18px 0 0">Suara</h3>
@@ -762,10 +760,6 @@
                     <svg class="ic"><use href="#i-volume"></use></svg>
                     <span>Coba suara</span>
                 </button>
-                <button class="btn" onclick="resetTtsTexts()">
-                    <svg class="ic"><use href="#i-undo"></use></svg>
-                    <span>Kembalikan teks bawaan</span>
-                </button>
             </div>
         </div>
     </div>
@@ -773,7 +767,6 @@
     <script>
         // ── Data gerakan ──
         // name: nama yang tampil. alias: istilah Inggris yang lebih dikenal.
-        // tts: kalimat yang dibacakan di awal gerakan. Timer jalan setelah kalimat ini selesai.
         // tint: warna layar selama gerakan itu; berganti tiap gerakan supaya perpindahan
         //       terlihat dari jauh. color: warna ruas di balok.
         // otot, isyarat, salah, mudah, berat, hati: isi lembar detail gerakan.
@@ -785,7 +778,6 @@
                 color: '#A9D8FF',
                 tint: '#A9D8FF',
                 image: '1_high_plank.webp',
-                tts: 'Plank tangan lurus. Telapak tangan di lantai, lengan lurus sejajar bahu. Badan satu garis dari kepala sampai tumit. Mulai.',
                 otot: ['Perut lurus', 'Perut samping', 'Perut dalam', 'Bokong', 'Paha belakang'],
                 isyarat: ['Telapak tangan tepat di bawah bahu', 'Kencangkan perut dan bokong', 'Badan lurus dari kepala sampai tumit, mata ke lantai'],
                 salah: ['Pinggul turun atau naik', 'Perut tidak dikencangkan'],
@@ -800,7 +792,6 @@
                 color: '#D6F36E',
                 tint: '#D6F36E',
                 image: '2_low_plank.webp',
-                tts: 'Plank siku. Siku tepat di bawah bahu, lengan bawah menempel lantai. Badan tetap lurus. Mulai.',
                 otot: ['Perut lurus', 'Perut samping', 'Perut dalam', 'Bokong', 'Bahu'],
                 isyarat: ['Siku tepat di bawah bahu', 'Dorong lantai dengan lengan bawah', 'Badan lurus, napas tetap jalan'],
                 salah: ['Siku di depan atau di belakang bahu', 'Pinggul turun atau naik'],
@@ -815,7 +806,6 @@
                 color: '#D4C4FF',
                 tint: '#D4C4FF',
                 image: '3_side_plank_kanan.webp',
-                tts: 'Plank samping kanan. Bertumpu di sisi kanan, angkat pinggul. Mulai.',
                 otot: ['Perut samping', 'Otot pinggang samping', 'Perut dalam', 'Pinggul samping', 'Bahu penyangga'],
                 isyarat: ['Kepala, badan, dan kaki satu garis', 'Siku tepat di bawah bahu', 'Tarik pusar ke dalam, lalu angkat pinggul'],
                 salah: ['Pinggul turun', 'Badan berputar ke depan atau ke belakang'],
@@ -830,7 +820,6 @@
                 color: '#FFE066',
                 tint: '#FFE066',
                 image: '4_side_plank_kiri.webp',
-                tts: 'Plank samping kiri. Bertumpu di sisi kiri, angkat pinggul. Mulai.',
                 otot: ['Perut samping', 'Otot pinggang samping', 'Perut dalam', 'Pinggul samping', 'Bahu penyangga'],
                 isyarat: ['Kepala, badan, dan kaki satu garis', 'Siku tepat di bawah bahu', 'Tarik pusar ke dalam, lalu angkat pinggul'],
                 salah: ['Pinggul turun', 'Badan berputar ke depan atau ke belakang'],
@@ -845,7 +834,6 @@
                 color: '#9FEBD0',
                 tint: '#9FEBD0',
                 image: '5_reverse_table_top.webp',
-                tts: 'Meja terbalik. Menghadap ke atas, lutut ditekuk, tangan menopang dari belakang. Angkat panggul. Mulai.',
                 otot: ['Bokong', 'Paha belakang', 'Punggung bawah', 'Bahu belakang', 'Perut'],
                 isyarat: ['Telapak di belakang, jari menghadap kaki', 'Dorong pinggul sampai paha sejajar badan', 'Dada terbuka, leher santai'],
                 salah: ['Pinggul turun', 'Bahu naik ke arah telinga'],
@@ -860,7 +848,6 @@
                 color: '#8FE3F2',
                 tint: '#8FE3F2',
                 image: '6_reverse_plank.webp',
-                tts: 'Plank terbalik. Telentang, kaki lurus, tumit menekan lantai. Angkat panggul sampai badan lurus. Mulai.',
                 otot: ['Bokong', 'Paha belakang', 'Punggung bawah', 'Bahu', 'Perut dalam'],
                 isyarat: ['Telapak di belakang pinggul, jari ke depan', 'Dorong pinggul sampai badan lurus', 'Dada terbuka, dagu netral'],
                 salah: ['Pinggul turun', 'Kepala jatuh ke belakang'],
@@ -875,7 +862,6 @@
                 color: '#FFC4DC',
                 tint: '#FFC4DC',
                 image: '7_bear_pose.webp',
-                tts: 'Pose beruang. Merangkak, lutut terangkat sedikit dari lantai. Tangan lurus di bawah bahu. Mulai.',
                 otot: ['Perut', 'Perut samping', 'Punggung bawah', 'Bahu', 'Paha depan'],
                 isyarat: ['Lutut melayang beberapa sentimeter dari lantai', 'Punggung rata, pinggul sejajar bahu', 'Dorong lantai dengan bahu, napas tetap jalan'],
                 salah: ['Pinggul terlalu tinggi', 'Pinggul turun dan punggung melengkung'],
@@ -890,7 +876,6 @@
                 color: '#FFD0A0',
                 tint: '#FFD0A0',
                 image: '8_boat_pose.webp',
-                tts: 'Pose perahu. Duduk seimbang, kaki dan punggung terangkat membentuk huruf V. Tangan lurus ke depan. Mulai.',
                 otot: ['Perut', 'Pangkal paha depan', 'Punggung'],
                 isyarat: ['Dada terbuka, punggung panjang', 'Duduk di tulang duduk, bukan tulang ekor', 'Badan dan kaki membentuk huruf V'],
                 salah: ['Punggung membulat', 'Menahan napas'],
@@ -901,10 +886,9 @@
         ];
         const REST_TINT = '#FFFFFF';
         const PAPER = '#F4F5F7';
-        const DEFAULT_TTS = Object.fromEntries(poses.map(p => [p.id, p.tts]));
-        // Kunci penyimpanan teks panduan. Versi 2 karena kalimat bawaan
-        // berubah ke nama Indonesia; teks lama yang tersimpan tidak dipakai lagi.
-        const TTS_KEY = 'plank_tts_v2_';
+        // Panduan suara tiap gerakan: "Gerakan ke N. Siap. Satu. Dua. Tiga." (rekaman Safira
+        // di suara/g1.mp3 dan seterusnya). Timer jalan setelah kalimatnya selesai.
+        const ANGKA = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan'];
         const LOG_KEY = 'plank_log_v1';
         const CUE_EVERY = 6; // detik antar isyarat
 
@@ -1003,7 +987,6 @@
         // ── Inisialisasi ──
         function init() {
             loadAppSettings();
-            loadTtsTexts();
             renderPresets();
             renderTimeSelector();
             renderRestSelector();
@@ -1036,19 +1019,6 @@
                 window.speechSynthesis.getVoices();
                 window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
             }
-        }
-
-        function loadTtsTexts() {
-            poses.forEach((pose) => {
-                const saved = localStorage.getItem(TTS_KEY + pose.id);
-                if (saved && saved.trim()) pose.tts = saved;
-            });
-        }
-
-        // "plank" dibaca mesin suara Indonesia sebagai "plang-k"; "pleng" lebih mirip
-        // ucapan aslinya. Hanya dipakai saat dibacakan; teks yang tampil tetap "plank".
-        function normalizeTts(text) {
-            return text.replace(/plank/gi, 'pleng');
         }
 
         function saveAppSettings() {
@@ -1500,21 +1470,17 @@
             window.speechSynthesis.speak(utterance);
         }
 
-        function poseClipKey(pose) {
-            return pose.tts === DEFAULT_TTS[pose.id] ? pose.id : null;
-        }
-
         function announcePoseStart(index, onEnd) {
-            const p = workoutPoses[index];
-            speak(normalizeTts(p.tts), true, onEnd, poseClipKey(p));
+            const n = index + 1;
+            speak(`Gerakan ke ${ANGKA[n]}. Siap. Satu. Dua. Tiga.`, true, onEnd, 'g' + n);
         }
 
         // ── Alur latihan ──
         function preloadImages() {
             poses.forEach(p => { const i = new Image(); i.src = 'gambar/' + p.image; });
             if (ttsEnabled) {
-                enabledPoses().forEach(p => getClip(p.id));
-                ['n3', 'n2', 'n1', 'jeda', 'selesai'].forEach(getClip);
+                enabledPoses().forEach((p, i) => getClip('g' + (i + 1)));
+                ['jeda', 'selesai'].forEach(getClip);
             }
         }
 
@@ -1545,7 +1511,6 @@
             let count = 3;
             const countEl = document.getElementById('countdownNumber');
             countEl.textContent = count;
-            speak(`${count}`, true, null, 'n' + count);
             buzz(30);
 
             clearInterval(countInterval);
@@ -1553,7 +1518,6 @@
                 count--;
                 if (count > 0) {
                     countEl.textContent = count;
-                    speak(`${count}`, true, null, 'n' + count);
                     buzz(30);
                 } else {
                     clearInterval(countInterval);
@@ -1650,13 +1614,7 @@
 
             speak('Istirahat sebentar, atur napas.', true, null, 'jeda');
 
-            // Hitung mundur 3-2-1 menjelang gerakan berikutnya.
             clearRestTimeouts();
-            [3, 2, 1].forEach(n => {
-                const delay = (restDuration - n) * 1000;
-                if (delay > 0) restTimeouts.push(setTimeout(() => { if (!isPaused) speak(`${n}`, true, null, 'n' + n); }, delay));
-            });
-
             startTimer();
         }
 
@@ -1902,71 +1860,21 @@
             }
         }
 
-        // ── Teks panduan suara ──
+        // ── Pengaturan suara ──
         function openSettings() {
-            const content = document.getElementById('settingsContent');
-
-            content.innerHTML = '';
-            poses.forEach((pose, index) => {
-                const group = document.createElement('div');
-                group.className = 'tts-group';
-                group.innerHTML = `
-                    <h3>${index + 1}. ${pose.name} <small>(${pose.alias})</small></h3>
-                    <textarea id="tts-${pose.id}" aria-label="Teks panduan ${pose.name}"></textarea>
-                    <button class="btn" onclick="testPoseTTS('${pose.id}')">
-                        <svg class="ic"><use href="#i-volume"></use></svg>
-                        <span>Coba dengarkan</span>
-                    </button>
-                `;
-                group.querySelector('textarea').value = pose.tts;
-                content.appendChild(group);
-            });
-
             openSheet('settingsModal');
-            // Tinggi kotak teks mengikuti isinya supaya kalimatnya terbaca utuh.
-            content.querySelectorAll('textarea').forEach(t => {
-                t.style.height = 'auto';
-                t.style.height = (t.scrollHeight + 2) + 'px';
-            });
         }
 
         function closeSettings() {
             const modal = document.getElementById('settingsModal');
             if (!modal.classList.contains('active')) return;
-            poses.forEach(pose => {
-                const el = document.getElementById(`tts-${pose.id}`);
-                if (!el) return;
-                const text = el.value.trim();
-                pose.tts = text || DEFAULT_TTS[pose.id];
-                if (text && text !== DEFAULT_TTS[pose.id]) {
-                    localStorage.setItem(TTS_KEY + pose.id, text);
-                } else {
-                    localStorage.removeItem(TTS_KEY + pose.id);
-                }
-            });
-
             localStorage.setItem('voiceVolume', voiceVolume);
             localStorage.setItem('voiceRate', voiceRate);
-
             modal.classList.remove('active');
         }
 
-        function resetTtsTexts() {
-            poses.forEach(pose => {
-                const el = document.getElementById(`tts-${pose.id}`);
-                if (el) el.value = DEFAULT_TTS[pose.id];
-                localStorage.removeItem(TTS_KEY + pose.id);
-                pose.tts = DEFAULT_TTS[pose.id];
-            });
-        }
-
-        function testPoseTTS(poseId) {
-            const text = document.getElementById(`tts-${poseId}`).value;
-            speak(normalizeTts(text), true, null, text.trim() === DEFAULT_TTS[poseId] ? poseId : null);
-        }
-
         function testVoiceSettings() {
-            speak('Ini contoh suara panduan. Atur volume dan kecepatannya sampai enak didengar.', true);
+            speak('Gerakan ke satu. Siap. Satu. Dua. Tiga.', true, null, 'g1');
         }
 
         function loadSettings() {
