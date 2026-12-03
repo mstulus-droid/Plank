@@ -4,7 +4,7 @@
    begitu deploy), gambar dan ikon dari cache dulu. Musik latar TIDAK di-cache
    di sini; ukurannya besar dan cache browser biasa sudah cukup.
    Naikkan VERSI setiap kali daftar berkas di bawah berubah. */
-const VERSI = 'plank-2026-12-03';
+const VERSI = 'plank-2026-12-03b';
 const BERKAS = [
   './',
   './index.html',
